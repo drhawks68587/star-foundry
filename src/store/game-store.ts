@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { GameState, ActivePanel, TechNodeId, PlanetTypeId } from '@/types/game-state';
+import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
 import { PLANET_TYPES_BY_ID } from '@/data/planets';
 import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
@@ -12,6 +12,7 @@ import { setAssemblyRecipe as setAssemblyRecipeCore } from '@/core/departments/a
 import { sellResource } from '@/core/departments/credits';
 import { unlockTech as unlockTechCore } from '@/core/departments/research';
 import { saveToLocalStorage, loadFromLocalStorage } from '@/core/save/save';
+import { canExpand, performExpansion, buyEpSkill as buyEpSkillCore } from '@/core/departments/prestige';
 
 type GameStore = GameState & {
   tickOnce(): void;
@@ -29,6 +30,8 @@ type GameStore = GameState & {
   unlockTech(nodeId: TechNodeId): void;
   colonizePlanet(typeId: PlanetTypeId): void;
   switchPlanet(planetId: string): void;
+  expandSolarSystem(): void;
+  buyEpSkill(skillId: EpSkillId): void;
 };
 
 function withPlanet(
@@ -175,6 +178,30 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set((s) => {
       if (!s.planets[planetId]) return s;
       return { ...s, activePlanetId: planetId };
+    });
+  },
+
+  expandSolarSystem() {
+    set((s) => {
+      if (!canExpand(s.prestige)) return s;
+      // Update allTimeBestCredits before expansion
+      const planet = s.planets[s.activePlanetId];
+      const stateWithBest = {
+        ...s,
+        prestige: {
+          ...s.prestige,
+          allTimeBestCredits: Math.max(s.prestige.allTimeBestCredits, planet.credits),
+        },
+      };
+      return performExpansion(stateWithBest as GameState) as GameStore;
+    });
+  },
+
+  buyEpSkill(skillId: EpSkillId) {
+    set((s) => {
+      const updated = buyEpSkillCore(s.prestige, skillId);
+      if (!updated) return s;
+      return { ...s, prestige: updated };
     });
   },
 }));

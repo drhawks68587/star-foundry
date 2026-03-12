@@ -30,7 +30,14 @@ export function deserialize(raw: string | null | undefined): GameState | null {
       ])
     );
     const colonizedPlanetIds = parsed.colonizedPlanetIds ?? Object.keys(parsed.planets);
-    return { ...parsed, planets, colonizedPlanetIds } as GameState;
+    const prestige = parsed.prestige ?? {
+      expansionCount: 0,
+      totalEp: 0,
+      spentEp: 0,
+      unlockedSkills: {},
+      allTimeBestCredits: 0,
+    };
+    return { ...parsed, planets, colonizedPlanetIds, prestige } as GameState;
   } catch {
     return null;
   }

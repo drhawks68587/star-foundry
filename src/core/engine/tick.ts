@@ -1,4 +1,4 @@
-import type { GameState, PlanetState } from '@/types/game-state';
+import type { GameState, PlanetState, PrestigeMultipliers } from '@/types/game-state';
 import { TICK_MS, OFFLINE_CAP_HOURS } from '@/core/constants';
 import { tickMining } from '@/core/departments/mining';
 import { tickSmelting } from '@/core/departments/smelting';
@@ -7,20 +7,21 @@ import { tickAssembly } from '@/core/departments/assembly';
 import { tickCoalPlant, canPowerSmelting, canPowerFabrication, canPowerAssembly } from '@/core/departments/power';
 import { tickResearchPoints } from '@/core/departments/research';
 import { tickColony } from '@/core/departments/colony';
+import { computePrestigeMultipliers } from '@/core/departments/prestige';
 
-function tickPlanet(planet: PlanetState): PlanetState {
+function tickPlanet(planet: PlanetState, multipliers: PrestigeMultipliers): PlanetState {
   let p = planet;
-  p = tickMining(p);
+  p = tickMining(p, multipliers.miningSpeed);
   p = tickCoalPlant(p);
   // Snapshot power availability before any production tick mutates p
-  const poweredSmelting = canPowerSmelting(p);
-  const poweredFabrication = canPowerFabrication(p);
-  const poweredAssembly = canPowerAssembly(p);
-  p = tickSmelting(p, poweredSmelting);
+  const poweredSmelting = canPowerSmelting(p, multipliers.powerCapacity);
+  const poweredFabrication = canPowerFabrication(p, multipliers.powerCapacity);
+  const poweredAssembly = canPowerAssembly(p, multipliers.powerCapacity);
+  p = tickSmelting(p, poweredSmelting, multipliers.smeltingSpeed);
   p = tickFabrication(p, poweredFabrication);
   p = tickAssembly(p, poweredAssembly);
   p = tickResearchPoints(p);
-  p = tickColony(p);
+  p = tickColony(p, multipliers.colonyGrowthInterval);
   return { ...p, tickCount: p.tickCount + 1 };
 }
 
@@ -28,9 +29,10 @@ function tickPlanet(planet: PlanetState): PlanetState {
 export function tick(state: GameState): GameState {
   const planet = state.planets[state.activePlanetId];
   if (!planet) return state;
+  const multipliers = computePrestigeMultipliers(state.prestige);
   return {
     ...state,
-    planets: { ...state.planets, [state.activePlanetId]: tickPlanet(planet) },
+    planets: { ...state.planets, [state.activePlanetId]: tickPlanet(planet, multipliers) },
   };
 }
 

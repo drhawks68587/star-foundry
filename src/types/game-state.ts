@@ -114,6 +114,44 @@ export interface PlanetState {
   lastSavedAt: number; // Date.now() ms
 }
 
+// ── Prestige multipliers (computed from skills, injected into tick) ──
+export interface PrestigeMultipliers {
+  miningSpeed: number;           // swift_mining: 1.25, else 1.0
+  smeltingSpeed: number;         // efficient_smelting: 0.9 (faster), else 1.0
+  colonyGrowthInterval: number;  // expert_workers: 40, else 60
+  powerCapacity: number;         // power_surplus: 1.2, else 1.0
+  sellPriceMultiplier: number;   // credits_multiplier: 2.0, else 1.0
+}
+
+export const DEFAULT_PRESTIGE_MULTIPLIERS: PrestigeMultipliers = {
+  miningSpeed: 1.0,
+  smeltingSpeed: 1.0,
+  colonyGrowthInterval: 60,
+  powerCapacity: 1.0,
+  sellPriceMultiplier: 1.0,
+};
+
+// ── Prestige ─────────────────────────────────────────────────────
+export type EpSkillId =
+  | 'swift_mining'         // 5 EP: +25% mining speed
+  | 'efficient_smelting'   // 5 EP: -10% smelting recipe duration
+  | 'expert_workers'       // 10 EP: colony grows every 40 ticks (vs 60)
+  | 'power_surplus'        // 10 EP: +20% power capacity from all sources
+  | 'credits_multiplier';  // 25 EP: +100% sell prices
+
+export interface PrestigeState {
+  /** How many times Solar System Expansion has been performed */
+  expansionCount: number;
+  /** Total Expansion Points ever earned */
+  totalEp: number;
+  /** EP spent on skills */
+  spentEp: number;
+  /** Purchased skills */
+  unlockedSkills: Partial<Record<EpSkillId, boolean>>;
+  /** Best single-planet total credits earned (for EP formula) */
+  allTimeBestCredits: number;
+}
+
 // ── UI ──────────────────────────────────────────────────────────
 export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets';
 
@@ -136,6 +174,7 @@ export interface GameState {
   /** IDs of planets that have been colonized (in order of colonization) */
   colonizedPlanetIds: string[];
   planets: Record<string, PlanetState>;
+  prestige: PrestigeState;
   ui: UiState;
 }
 

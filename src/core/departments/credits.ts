@@ -20,7 +20,7 @@ function getEffectiveSellPrice(planet: PlanetState, resourceId: ResourceId): num
  * Uses Decimal arithmetic to future-proof for exponential scaling.
  * Applies tech bonuses to sell price via getEffectiveSellPrice.
  */
-export function sellResource(planet: PlanetState, resourceId: string, amount: number): PlanetState {
+export function sellResource(planet: PlanetState, resourceId: string, amount: number, sellPriceMult = 1.0): PlanetState {
   const def = RESOURCES[resourceId as keyof typeof RESOURCES];
   if (!def || def.sellPrice === 0) return planet;
 
@@ -28,7 +28,7 @@ export function sellResource(planet: PlanetState, resourceId: string, amount: nu
   if (available <= 0) return planet;
 
   const sellAmount = Math.min(amount, available);
-  const price = getEffectiveSellPrice(planet, resourceId as ResourceId);
+  const price = getEffectiveSellPrice(planet, resourceId as ResourceId) * sellPriceMult;
   const earned = new Decimal(sellAmount).mul(price).toNumber();
 
   return {

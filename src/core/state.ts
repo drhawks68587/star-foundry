@@ -30,6 +30,13 @@ export function createInitialState(): GameState {
     activePlanetId: 'planet-1',
     colonizedPlanetIds: ['planet-1'],
     planets: { 'planet-1': planet },
+    prestige: {
+      expansionCount: 0,
+      totalEp: 0,
+      spentEp: 0,
+      unlockedSkills: {},
+      allTimeBestCredits: 0,
+    },
     ui: { activePanel: 'mining', loaded: false, offlineGains: null },
   };
 }

@@ -17,12 +17,12 @@ export function clickMine(planet: PlanetState): PlanetState {
   return { ...planet, inventory: add(planet.inventory, 'iron_ore', amount) };
 }
 
-export function tickMining(planet: PlanetState): PlanetState {
+export function tickMining(planet: PlanetState, prestigeSpeed = 1.0): PlanetState {
   if (planet.mining.workers === 0) return planet;
 
   const nextTick = planet.mining.tickCount + 1;
   const coalCadence = planet.tech.unlockedNodes.coal_cadence_1 ? 2 : MINER_COAL_EVERY_N_TICKS;
-  const miningMult = PLANET_TYPES_BY_ID[planet.typeId]?.miningMultiplier ?? 1.0;
+  const miningMult = (PLANET_TYPES_BY_ID[planet.typeId]?.miningMultiplier ?? 1.0) * prestigeSpeed;
   let inv = add(planet.inventory, 'iron_ore', Math.floor(MINER_ORE_PER_TICK * planet.mining.workers * miningMult));
 
   if (nextTick % coalCadence === 0) {

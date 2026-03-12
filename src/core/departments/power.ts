@@ -12,7 +12,7 @@ import {
 } from '@/core/constants';
 
 /** Total power generation capacity for this planet (MW). */
-export function getPowerCapacity(planet: PlanetState): number {
+export function getPowerCapacity(planet: PlanetState, capacityMultiplier = 1.0): number {
   let capacity = MANUAL_GENERATOR_POWER;
   if (planet.power.coalPlantPurchased) {
     capacity += COAL_PLANT_POWER;
@@ -23,7 +23,7 @@ export function getPowerCapacity(planet: PlanetState): number {
   if (planet.tech?.unlockedNodes?.solar_panel) {
     capacity += SOLAR_PANEL_MW;
   }
-  return capacity;
+  return capacity * capacityMultiplier;
 }
 
 /**
@@ -40,25 +40,25 @@ export function getPowerDemand(planet: PlanetState): number {
 }
 
 /** Power available after mining gets first priority. */
-function powerAvailableAfterMining(planet: PlanetState): number {
-  return getPowerCapacity(planet) - planet.mining.workers * POWER_PER_MINER;
+function powerAvailableAfterMining(planet: PlanetState, capacityMult = 1.0): number {
+  return getPowerCapacity(planet, capacityMult) - planet.mining.workers * POWER_PER_MINER;
 }
 
 /** Whether there's enough capacity for smelting after mining takes its share. */
-export function canPowerSmelting(planet: PlanetState): boolean {
-  return powerAvailableAfterMining(planet) >= POWER_SMELTING_ACTIVE;
+export function canPowerSmelting(planet: PlanetState, capacityMult = 1.0): boolean {
+  return powerAvailableAfterMining(planet, capacityMult) >= POWER_SMELTING_ACTIVE;
 }
 
 /** Whether there's enough capacity for fabrication after mining + smelting take their shares. */
-export function canPowerFabrication(planet: PlanetState): boolean {
-  const afterMining = powerAvailableAfterMining(planet);
+export function canPowerFabrication(planet: PlanetState, capacityMult = 1.0): boolean {
+  const afterMining = powerAvailableAfterMining(planet, capacityMult);
   const smeltingUsed = planet.smelting.activeRecipeId !== null ? POWER_SMELTING_ACTIVE : 0;
   return afterMining - smeltingUsed >= POWER_FABRICATION_ACTIVE;
 }
 
 /** Whether there's enough capacity for assembly after mining + smelting + fabrication take their shares. */
-export function canPowerAssembly(planet: PlanetState): boolean {
-  const afterMining = powerAvailableAfterMining(planet);
+export function canPowerAssembly(planet: PlanetState, capacityMult = 1.0): boolean {
+  const afterMining = powerAvailableAfterMining(planet, capacityMult);
   const smeltingUsed = planet.smelting.activeRecipeId !== null ? POWER_SMELTING_ACTIVE : 0;
   const fabricationUsed = planet.fabrication.activeRecipeId !== null ? POWER_FABRICATION_ACTIVE : 0;
   return afterMining - smeltingUsed - fabricationUsed >= ASSEMBLY_POWER_COST;
