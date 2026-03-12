@@ -14,11 +14,11 @@ const ERAS: TechEra[] = ['frontier', 'industrial'];
 
 /** Displays the full tech tree grouped by era, allowing the player to spend RP. */
 export function ResearchPanel() {
-  const planet = useGameStore((s) => s.planets[s.activePlanetId]);
+  const tech = useGameStore((s) => s.planets[s.activePlanetId].tech);
   const unlockTech = useGameStore((s) => s.unlockTech);
 
-  const rp = Math.floor(planet.tech.researchPoints);
-  const unlocked = planet.tech.unlockedNodes;
+  const rp = Math.floor(tech.researchPoints);
+  const unlocked = tech.unlockedNodes;
 
   return (
     <div className="space-y-4 max-w-2xl">
