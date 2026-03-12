@@ -4,17 +4,18 @@ import { Panel } from '@/ui/shared/Panel';
 import { Button } from '@/ui/shared/Button';
 import { BigNumberDisplay } from '@/ui/shared/BigNumberDisplay';
 import { RESOURCES } from '@/data/resources';
-import { FIRST_MINER_COST } from '@/core/constants';
+import { FIRST_MINER_COST, CLICK_MINE_AMOUNT } from '@/core/constants';
 
 const MINING_RESOURCES = ['iron_ore', 'coal'] as const;
 
 export function MiningPanel() {
-  const planet = useGameStore((s) => s.planets[s.activePlanetId]);
+  const mining = useGameStore((s) => s.planets[s.activePlanetId].mining);
+  const inventory = useGameStore((s) => s.planets[s.activePlanetId].inventory);
+  const credits = useGameStore((s) => s.planets[s.activePlanetId].credits);
   const clickMine = useGameStore((s) => s.clickMine);
   const buyMiner = useGameStore((s) => s.buyMiner);
   const sell = useGameStore((s) => s.sellResource);
 
-  const { mining, inventory, credits } = planet;
   const canBuyMiner = credits >= FIRST_MINER_COST && mining.workers < mining.maxWorkers;
 
   return (
@@ -27,7 +28,7 @@ export function MiningPanel() {
           <Button onClick={clickMine} variant="primary" className="text-base px-8 py-3">
             ⛏ Mine
           </Button>
-          <span className="text-xs text-slate-500">+{1} Iron Ore per click</span>
+          <span className="text-xs text-slate-500">+{CLICK_MINE_AMOUNT} Iron Ore per click</span>
         </div>
       </Panel>
 
