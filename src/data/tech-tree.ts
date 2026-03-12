@@ -22,7 +22,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Improved Drills',
     description: 'Manual mining yields 2 iron ore per click instead of 1.',
     era: 'frontier',
-    cost: 10,
+    cost: 100,
     requires: [],
   },
   {
@@ -30,7 +30,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Coal Seams',
     description: 'Miners find coal deposits more frequently. Coal every 2s instead of 3s.',
     era: 'frontier',
-    cost: 15,
+    cost: 150,
     requires: [],
   },
   {
@@ -38,7 +38,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Expanded Crew',
     description: 'Hire a second miner. Unlocks the second workforce slot.',
     era: 'frontier',
-    cost: 25,
+    cost: 250,
     requires: ['mining_yield_1'],
   },
   // ── Industrial Era ────────────────────────────────────────────
@@ -47,7 +47,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Precision Tools',
     description: 'Improved tooling cuts Fabrication batch time by 1 tick (5s → 4s).',
     era: 'industrial',
-    cost: 50,
+    cost: 500,
     requires: ['miner_slot_2'],
   },
   {
@@ -55,7 +55,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Alloy Quality',
     description: 'Iron Gears fetch a premium. Sell price +20C each (50C → 70C).',
     era: 'industrial',
-    cost: 60,
+    cost: 600,
     requires: ['fabrication_speed_1'],
   },
   {
@@ -63,7 +63,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Power Grid Upgrade',
     description: 'Improved coal plant turbines add +10 MW capacity.',
     era: 'industrial',
-    cost: 80,
+    cost: 800,
     requires: ['gear_value_1'],
   },
   // ── Electric Era ──────────────────────────────────────────────
@@ -72,7 +72,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Copper Seams',
     description: 'Miners discover copper deposits. Each miner produces 1 copper ore every 5 ticks.',
     era: 'electric',
-    cost: 15,
+    cost: 150,
     requires: ['coal_plant_upgrade'],
   },
   {
@@ -80,7 +80,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Steel Alloy',
     description: 'Smelt iron ingots with coal to produce stronger steel ingots.',
     era: 'electric',
-    cost: 20,
+    cost: 200,
     requires: ['copper_mining'],
   },
   {
@@ -88,7 +88,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Solar Array',
     description: 'Install solar panels for +15 MW clean power. No coal required.',
     era: 'electric',
-    cost: 30,
+    cost: 300,
     requires: ['coal_plant_upgrade'],
   },
   {
@@ -96,7 +96,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Circuit Fabrication',
     description: 'Recipes for electronic circuits (copper ingot + iron gear → circuit).',
     era: 'electric',
-    cost: 35,
+    cost: 350,
     requires: ['steel_alloy'],
   },
   {
@@ -104,7 +104,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Assembly Line',
     description: 'Activate the Assembly department for advanced product manufacturing.',
     era: 'electric',
-    cost: 40,
+    cost: 400,
     requires: ['circuit_fab'],
   },
   {
@@ -112,7 +112,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Research Laboratory',
     description: 'Dedicated research facilities generate RP 50% faster.',
     era: 'electric',
-    cost: 50,
+    cost: 500,
     requires: ['solar_panel'],
   },
   {
@@ -120,7 +120,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Colony Expansion',
     description: 'Build additional housing. Max population +5.',
     era: 'electric',
-    cost: 45,
+    cost: 450,
     requires: ['copper_mining'],
   },
   // ── Automation Era ────────────────────────────────────────────
@@ -129,7 +129,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Robotics Lab',
     description: 'Robotic workers supplement your crew. Mining output +50%.',
     era: 'automation',
-    cost: 120,
+    cost: 1200,
     requires: ['assembly_dept', 'research_lab'],
   },
   {
@@ -137,7 +137,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Drone Mining',
     description: 'Autonomous drones mine copper and iron twice as fast.',
     era: 'automation',
-    cost: 150,
+    cost: 1500,
     requires: ['robotics_lab'],
   },
   {
@@ -145,7 +145,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Auto Fabrication',
     description: 'Automated assembly lines cut fabrication time by 30%.',
     era: 'automation',
-    cost: 180,
+    cost: 1800,
     requires: ['robotics_lab'],
   },
   {
@@ -153,7 +153,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Automated Defenses',
     description: 'AI-controlled turrets. Defense rating +25 passively.',
     era: 'automation',
-    cost: 200,
+    cost: 2000,
     requires: ['drone_mining'],
   },
   // ── Space Era ─────────────────────────────────────────────────
@@ -162,7 +162,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Orbital Station',
     description: 'Orbital platform boosts all production 20% across this planet.',
     era: 'space',
-    cost: 350,
+    cost: 3500,
     requires: ['fabrication_auto', 'auto_defense'],
   },
   {
@@ -170,7 +170,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Research Satellite',
     description: 'Orbital research arrays. RP generation +100%.',
     era: 'space',
-    cost: 400,
+    cost: 4000,
     requires: ['orbital_station'],
   },
   {
@@ -178,7 +178,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Nuclear Reactor',
     description: 'Fission power plant. Unlocks the Nuclear Reactor purchase (+50 MW).',
     era: 'space',
-    cost: 300,
+    cost: 3000,
     requires: ['orbital_station'],
   },
   {
@@ -186,7 +186,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Multi-Planet Link',
     description: 'Quantum comm relays. Credits from all planets flow to active planet.',
     era: 'space',
-    cost: 500,
+    cost: 5000,
     requires: ['research_satellite'],
   },
   // ── Stellar Era ───────────────────────────────────────────────
@@ -195,7 +195,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Dyson Sphere',
     description: 'Megastructure harnesses the star. Unlocks Fusion Plant (+150 MW).',
     era: 'stellar',
-    cost: 1000,
+    cost: 10000,
     requires: ['multi_planet_link', 'nuclear_reactor'],
   },
   {
@@ -203,7 +203,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Stellar Forge',
     description: 'Use stellar energy to produce all resources 2x faster.',
     era: 'stellar',
-    cost: 1200,
+    cost: 12000,
     requires: ['dyson_sphere'],
   },
   {
@@ -211,7 +211,7 @@ export const TECH_TREE: TechNode[] = [
     name: 'Ascension Protocol',
     description: 'Transcend physical limits. Unlocks Antimatter Engine (+500 MW) and Galactic Expansion.',
     era: 'stellar',
-    cost: 2000,
+    cost: 20000,
     requires: ['stellar_forge'],
   },
 ];

@@ -44,7 +44,7 @@ export const POWER_FABRICATION_ACTIVE = 4;
 export const COAL_PLANT_COAL_CADENCE = 3;
 
 /** Research points earned per game tick */
-export const RP_PER_TICK = 2;
+export const RP_PER_TICK = 0.5;
 
 /** Iron gear sell price bonus from gear_value_1 tech node */
 export const GEAR_VALUE_BONUS = 20;
