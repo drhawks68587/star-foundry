@@ -25,7 +25,7 @@ export function MiningPanel() {
 
       <Panel title="Manual Extraction">
         <div className="flex items-center gap-4">
-          <Button onClick={clickMine} variant="primary" className="text-base px-8 py-3">
+          <Button data-testid="click-mine-btn" onClick={clickMine} variant="primary" className="text-base px-8 py-3">
             ⛏ Mine
           </Button>
           <span className="text-xs text-slate-500">+{CLICK_MINE_AMOUNT} Iron Ore per click</span>
