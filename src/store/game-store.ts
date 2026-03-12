@@ -1,8 +1,9 @@
 import { create } from 'zustand';
-import type { GameState, ActivePanel, TechNodeId } from '@/types/game-state';
+import type { GameState, ActivePanel, TechNodeId, PlanetTypeId } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
+import { PLANET_TYPES_BY_ID } from '@/data/planets';
 import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
-import { createInitialState } from '@/core/state';
+import { createInitialState, createInitialPlanet } from '@/core/state';
 import { tick, calculateOfflineProgress } from '@/core/engine/tick';
 import { clickMine, buyMiner } from '@/core/departments/mining';
 import { setSmeltingRecipe } from '@/core/departments/smelting';
@@ -26,6 +27,8 @@ type GameStore = GameState & {
   sellResource(resourceId: string, amount: number): void;
   dismissOfflineModal(): void;
   unlockTech(nodeId: TechNodeId): void;
+  colonizePlanet(typeId: PlanetTypeId): void;
+  switchPlanet(planetId: string): void;
 };
 
 function withPlanet(
@@ -138,6 +141,40 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const updated = unlockTechCore(planet, nodeId);
       if (!updated) return s;
       return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  colonizePlanet(typeId: PlanetTypeId) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const typeDef = PLANET_TYPES_BY_ID[typeId];
+      if (!typeDef) return s;
+      if (planet.credits < typeDef.colonizeCost) return s;
+      if (typeDef.requiredTechNode && !planet.tech.unlockedNodes[typeDef.requiredTechNode]) return s;
+      const newId = `planet-${Date.now()}`;
+      const planetNames: Record<string, string[]> = {
+        rocky: ['Iron Ridge', 'Stone Harbor', 'Dustfall', 'Rockmore IV'],
+        mineral_rich: ['Copperfield', 'Vein World', 'Orebelt Prime', 'Galena Station'],
+      };
+      const names = planetNames[typeId] ?? ['New Colony'];
+      const name = names[Math.floor(Math.random() * names.length)];
+      const newPlanet = createInitialPlanet(newId, name, typeId);
+      return {
+        ...s,
+        planets: {
+          ...s.planets,
+          [s.activePlanetId]: { ...planet, credits: planet.credits - typeDef.colonizeCost },
+          [newId]: newPlanet,
+        },
+        colonizedPlanetIds: [...s.colonizedPlanetIds, newId],
+      };
+    });
+  },
+
+  switchPlanet(planetId: string) {
+    set((s) => {
+      if (!s.planets[planetId]) return s;
+      return { ...s, activePlanetId: planetId };
     });
   },
 }));

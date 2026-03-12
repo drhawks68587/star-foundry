@@ -80,10 +80,26 @@ export interface TechState {
   unlockedNodes: Partial<Record<TechNodeId, boolean>>;
 }
 
+// ── Planet types ────────────────────────────────────────────────
+export type PlanetTypeId = 'rocky' | 'mineral_rich';
+
+export interface PlanetTypeDef {
+  id: PlanetTypeId;
+  name: string;
+  description: string;
+  /** Credits required to colonize */
+  colonizeCost: number;
+  /** Multiplier applied to ore outputs (1.0 = standard) */
+  miningMultiplier: number;
+  /** Which tech node must be unlocked before this planet is available */
+  requiredTechNode: TechNodeId | null;
+}
+
 // ── Planet ──────────────────────────────────────────────────────
 export interface PlanetState {
   id: string;
   name: string;
+  typeId: PlanetTypeId;
   inventory: Inventory;
   /** Credits stored as plain number; use Decimal in math, save as number */
   credits: number;
@@ -99,7 +115,7 @@ export interface PlanetState {
 }
 
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */
@@ -117,6 +133,8 @@ export interface UiState {
 // ── Root game state ─────────────────────────────────────────────
 export interface GameState {
   activePlanetId: string;
+  /** IDs of planets that have been colonized (in order of colonization) */
+  colonizedPlanetIds: string[];
   planets: Record<string, PlanetState>;
   ui: UiState;
 }

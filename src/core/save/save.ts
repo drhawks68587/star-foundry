@@ -6,6 +6,7 @@ const SAVE_KEY = 'star-foundry-v1';
 function migratePlanet(raw: Record<string, unknown>): PlanetState {
   return {
     ...raw,
+    typeId: (raw.typeId as PlanetState['typeId']) ?? 'rocky',
     power: (raw.power as PlanetState['power']) ?? { coalPlantPurchased: false, coalPlantTickCount: 0 },
     tech: (raw.tech as PlanetState['tech']) ?? { researchPoints: 0, unlockedNodes: {} },
     assembly: (raw.assembly as PlanetState['assembly']) ?? { activeRecipeId: null, progressTicks: 0 },
@@ -28,7 +29,8 @@ export function deserialize(raw: string | null | undefined): GameState | null {
         migratePlanet(planet as unknown as Record<string, unknown>),
       ])
     );
-    return { ...parsed, planets } as GameState;
+    const colonizedPlanetIds = parsed.colonizedPlanetIds ?? Object.keys(parsed.planets);
+    return { ...parsed, planets, colonizedPlanetIds } as GameState;
   } catch {
     return null;
   }

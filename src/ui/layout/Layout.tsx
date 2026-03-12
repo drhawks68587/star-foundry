@@ -11,6 +11,7 @@ import { PowerPanel } from '@/ui/panels/PowerPanel';
 import { ResearchPanel } from '@/ui/panels/ResearchPanel';
 import { AssemblyPanel } from '@/ui/panels/AssemblyPanel';
 import { ColonyPanel } from '@/ui/panels/ColonyPanel';
+import { PlanetPanel } from '@/ui/panels/PlanetPanel';
 
 export function Layout() {
   const activePanel = useGameStore((s) => s.ui.activePanel);
@@ -34,6 +35,7 @@ export function Layout() {
           {activePanel === 'inventory' && <InventoryPanel />}
           {activePanel === 'power' && <PowerPanel />}
           {activePanel === 'research' && <ResearchPanel />}
+          {activePanel === 'planets' && <PlanetPanel />}
         </main>
       </div>
     <OfflineModal />

@@ -1,10 +1,11 @@
-import type { GameState, PlanetState } from '@/types/game-state';
+import type { GameState, PlanetState, PlanetTypeId } from '@/types/game-state';
 import { COLONY_STARTING_POPULATION, COLONY_STARTING_MAX_POPULATION } from '@/core/constants';
 
-export function createInitialPlanet(id: string, name: string): PlanetState {
+export function createInitialPlanet(id: string, name: string, typeId: PlanetTypeId = 'rocky'): PlanetState {
   return {
     id,
     name,
+    typeId,
     inventory: {},
     credits: 0,
     mining: { workers: 0, maxWorkers: 1, tickCount: 0 },
@@ -24,9 +25,10 @@ export function createInitialPlanet(id: string, name: string): PlanetState {
 }
 
 export function createInitialState(): GameState {
-  const planet = createInitialPlanet('planet-1', 'Kepler Prime');
+  const planet = createInitialPlanet('planet-1', 'Kepler Prime', 'rocky');
   return {
     activePlanetId: 'planet-1',
+    colonizedPlanetIds: ['planet-1'],
     planets: { 'planet-1': planet },
     ui: { activePanel: 'mining', loaded: false, offlineGains: null },
   };

@@ -11,17 +11,19 @@ const NAV = [
   { id: 'inventory' as ActivePanel, label: 'Inventory', icon: '📦', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
   { id: 'power' as ActivePanel, label: 'Power', icon: '⚡', activeClass: 'text-green-400 bg-green-950 border-green-600' },
   { id: 'research' as ActivePanel, label: 'Research', icon: '🔬', activeClass: 'text-purple-400 bg-purple-950 border-purple-600' },
+  { id: 'planets' as ActivePanel, label: 'Planets', icon: '🪐', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
 ];
 
 export function Sidebar() {
   const activePanel = useGameStore((s) => s.ui.activePanel);
   const setActivePanel = useGameStore((s) => s.setActivePanel);
+  const activePlanetName = useGameStore((s) => s.planets[s.activePlanetId]?.name ?? 'Unknown');
 
   return (
     <aside className="w-52 flex-shrink-0 bg-slate-800 border-r border-slate-700 flex flex-col">
       <div className="px-4 py-5 border-b border-slate-700">
         <div className="text-lg font-bold text-slate-100 tracking-tight">⭐ Star Foundry</div>
-        <div className="text-xs text-slate-500 font-mono mt-0.5">Kepler Prime</div>
+        <div className="text-xs text-slate-500 font-mono mt-0.5">{activePlanetName}</div>
       </div>
       <nav className="flex-1 px-2 py-3 space-y-1">
         {NAV.map((item) => {

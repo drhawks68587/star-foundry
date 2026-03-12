@@ -6,6 +6,7 @@ import {
   FIRST_MINER_COST,
   COPPER_MINE_CADENCE,
 } from '@/core/constants';
+import { PLANET_TYPES_BY_ID } from '@/data/planets';
 
 function add(inv: Inventory, id: ResourceId, amount: number): Inventory {
   return { ...inv, [id]: (inv[id] ?? 0) + amount };
@@ -21,7 +22,8 @@ export function tickMining(planet: PlanetState): PlanetState {
 
   const nextTick = planet.mining.tickCount + 1;
   const coalCadence = planet.tech.unlockedNodes.coal_cadence_1 ? 2 : MINER_COAL_EVERY_N_TICKS;
-  let inv = add(planet.inventory, 'iron_ore', MINER_ORE_PER_TICK * planet.mining.workers);
+  const miningMult = PLANET_TYPES_BY_ID[planet.typeId]?.miningMultiplier ?? 1.0;
+  let inv = add(planet.inventory, 'iron_ore', Math.floor(MINER_ORE_PER_TICK * planet.mining.workers * miningMult));
 
   if (nextTick % coalCadence === 0) {
     inv = add(inv, 'coal', planet.mining.workers);
