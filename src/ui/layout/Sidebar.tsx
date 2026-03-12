@@ -7,6 +7,7 @@ const NAV = [
   { id: 'smelting' as ActivePanel, label: 'Smelting', icon: '🔥', activeClass: 'text-orange-400 bg-orange-950 border-orange-500' },
   { id: 'fabrication' as ActivePanel, label: 'Fabrication', icon: '⚙', activeClass: 'text-slate-200 bg-slate-700 border-slate-500' },
   { id: 'inventory' as ActivePanel, label: 'Inventory', icon: '📦', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
+  { id: 'power' as ActivePanel, label: 'Power', icon: '⚡', activeClass: 'text-green-400 bg-green-950 border-green-600' },
 ];
 
 export function Sidebar() {

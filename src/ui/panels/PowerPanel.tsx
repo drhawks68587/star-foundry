@@ -1,0 +1,105 @@
+import React from 'react';
+import { useGameStore } from '@/store/game-store';
+import { Panel } from '@/ui/shared/Panel';
+import { Button } from '@/ui/shared/Button';
+import { COAL_PLANT_COST, MANUAL_GENERATOR_POWER, COAL_PLANT_POWER } from '@/core/constants';
+import { getPowerCapacity, getPowerDemand } from '@/core/departments/power';
+
+export function PowerPanel() {
+  const planet = useGameStore((s) => s.planets[s.activePlanetId]);
+  const credits = useGameStore((s) => s.planets[s.activePlanetId].credits);
+  const buyCoalPlant = useGameStore((s) => s.buyCoalPlant);
+
+  const capacity = getPowerCapacity(planet);
+  const demand = getPowerDemand(planet);
+  const surplus = capacity - demand;
+  const surplusColor = surplus >= 0 ? 'text-green-400' : 'text-red-400';
+  const surplusText = surplus >= 0 ? `+${surplus} surplus` : `${surplus} deficit`;
+  const canBuy = !planet.power.coalPlantPurchased && credits >= COAL_PLANT_COST;
+
+  return (
+    <div className="space-y-4 max-w-2xl">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-100">Power Grid</h1>
+      <p className="text-sm text-slate-400">Manage energy production and consumption on Kepler Prime.</p>
+
+      <Panel title="Power Status">
+        <div className="grid grid-cols-3 gap-4 text-center">
+          <div>
+            <div className="text-xs text-slate-500 mb-1">Capacity</div>
+            <div className="font-mono font-bold text-blue-400 text-lg">{capacity} MW</div>
+          </div>
+          <div>
+            <div className="text-xs text-slate-500 mb-1">Demand</div>
+            <div className="font-mono font-bold text-orange-400 text-lg">{demand} MW</div>
+          </div>
+          <div>
+            <div className="text-xs text-slate-500 mb-1">Balance</div>
+            <div className={`font-mono font-bold text-lg ${surplusColor}`}>{surplusText}</div>
+          </div>
+        </div>
+        {surplus < 0 && (
+          <p className="text-xs text-red-400 mt-3">
+            ⚠ Power deficit — some departments are paused. Build a Coal Plant to restore operations.
+          </p>
+        )}
+      </Panel>
+
+      <Panel title="Generators">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between py-2 border-b border-slate-700">
+            <div>
+              <div className="text-sm font-medium text-slate-200">Manual Generator</div>
+              <div className="text-xs text-slate-500">Always active · No fuel required</div>
+            </div>
+            <div className="font-mono text-green-400 text-sm font-bold">+{MANUAL_GENERATOR_POWER} MW</div>
+          </div>
+          <div className="flex items-center justify-between py-2">
+            <div>
+              <div className={`text-sm font-medium ${planet.power.coalPlantPurchased ? 'text-slate-200' : 'text-slate-500'}`}>
+                Coal Plant
+              </div>
+              <div className="text-xs text-slate-500">
+                {planet.power.coalPlantPurchased
+                  ? 'Active · consumes 1 coal every 3s'
+                  : `Costs ${COAL_PLANT_COST}C to construct`}
+              </div>
+            </div>
+            {planet.power.coalPlantPurchased ? (
+              <div className="font-mono text-green-400 text-sm font-bold">+{COAL_PLANT_POWER} MW</div>
+            ) : (
+              <Button onClick={buyCoalPlant} disabled={!canBuy} variant="secondary">
+                Build ({COAL_PLANT_COST}C)
+              </Button>
+            )}
+          </div>
+        </div>
+      </Panel>
+
+      <Panel title="Consumers">
+        <div className="space-y-1 text-sm">
+          {planet.mining.workers > 0 && (
+            <div className="flex justify-between py-1">
+              <span className="text-slate-400">
+                Mining ({planet.mining.workers} worker{planet.mining.workers > 1 ? 's' : ''})
+              </span>
+              <span className="font-mono text-orange-400">-{planet.mining.workers * 2} MW</span>
+            </div>
+          )}
+          {planet.smelting.activeRecipeId && (
+            <div className="flex justify-between py-1">
+              <span className="text-slate-400">Smelting</span>
+              <span className="font-mono text-orange-400">-4 MW</span>
+            </div>
+          )}
+          {planet.fabrication.activeRecipeId && (
+            <div className="flex justify-between py-1">
+              <span className="text-slate-400">Fabrication</span>
+              <span className="font-mono text-orange-400">-4 MW</span>
+            </div>
+          )}
+          {demand === 0 && <div className="text-slate-600 text-xs">No active consumers.</div>}
+        </div>
+      </Panel>
+    </div>
+  );
+}

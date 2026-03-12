@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import type { GameState, ActivePanel } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
-import { TICK_MS, OFFLINE_CAP_HOURS } from '@/core/constants';
+import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
 import { createInitialState } from '@/core/state';
 import { tick, calculateOfflineProgress } from '@/core/engine/tick';
 import { clickMine, buyMiner } from '@/core/departments/mining';
@@ -17,6 +17,7 @@ type GameStore = GameState & {
   setActivePanel(panel: ActivePanel): void;
   clickMine(): void;
   buyMiner(): void;
+  buyCoalPlant(): void;
   setSmeltingRecipe(recipeId: string | null): void;
   setFabricationRecipe(recipeId: string | null): void;
   sellResource(resourceId: string, amount: number): void;
@@ -89,6 +90,20 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const planet = s.planets[s.activePlanetId];
       const updated = buyMiner(planet);
       if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyCoalPlant() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      if (planet.power.coalPlantPurchased) return s;
+      if (planet.credits < COAL_PLANT_COST) return s;
+      const updated = {
+        ...planet,
+        credits: planet.credits - COAL_PLANT_COST,
+        power: { ...planet.power, coalPlantPurchased: true },
+      };
       return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
     });
   },
