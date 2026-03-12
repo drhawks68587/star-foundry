@@ -8,14 +8,15 @@ import { SMELTING_RECIPES } from '@/data/departments';
 import { RESOURCES } from '@/data/resources';
 
 export function SmeltingPanel() {
-  const smelting = useGameStore((s) => s.planets[s.activePlanetId].smelting);
+  const activeRecipeId = useGameStore((s) => s.planets[s.activePlanetId].activeRecipeId);
+  const progressTicks = useGameStore((s) => s.planets[s.activePlanetId].progressTicks);
   const inventory = useGameStore((s) => s.planets[s.activePlanetId].inventory);
   const setRecipe = useGameStore((s) => s.setSmeltingRecipe);
   const sell = useGameStore((s) => s.sellResource);
 
-  const activeRecipe = SMELTING_RECIPES.find((r) => r.id === smelting.activeRecipeId);
-  const progress = activeRecipe && smelting.progressTicks > 0
-    ? smelting.progressTicks / activeRecipe.durationTicks : 0;
+  const activeRecipe = SMELTING_RECIPES.find((r) => r.id === activeRecipeId);
+  const progress = activeRecipe && progressTicks > 0
+    ? progressTicks / activeRecipe.durationTicks : 0;
 
   function canStart(recipe: typeof SMELTING_RECIPES[0]) {
     return Object.entries(recipe.inputs).every(([id, qty]) => (inventory[id as keyof typeof inventory] ?? 0) >= (qty ?? 0));
@@ -28,7 +29,7 @@ export function SmeltingPanel() {
 
       <Panel title="Recipes">
         {SMELTING_RECIPES.map((recipe) => {
-          const isActive = smelting.activeRecipeId === recipe.id;
+          const isActive = activeRecipeId === recipe.id;
           return (
             <div
               key={recipe.id}
@@ -63,7 +64,7 @@ export function SmeltingPanel() {
             <ProgressBar
               value={progress}
               color="bg-orange-500"
-              label={smelting.progressTicks > 0 ? `${smelting.progressTicks} / ${activeRecipe.durationTicks}s` : 'Waiting for inputs...'}
+              label={progressTicks > 0 ? `${progressTicks} / ${activeRecipe.durationTicks}s` : 'Waiting for inputs...'}
             />
           </div>
         </Panel>
