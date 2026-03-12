@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('app loads and shows mining panel by default', async ({ page }) => {
-  await expect(page.locator('text=Star Foundry')).toBeVisible();
+  await expect(page.locator('text=Star Foundry').first()).toBeVisible();
   await expect(page.locator('text=Mining Operations')).toBeVisible();
   await expect(page.locator('[data-testid="click-mine-btn"]')).toBeVisible();
 });

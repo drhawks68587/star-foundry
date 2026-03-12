@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
-  await expect(page.locator('text=Star Foundry')).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('text=Star Foundry').first()).toBeVisible({ timeout: 10_000 });
 });
 
 test('assembly panel is accessible in sidebar', async ({ page }) => {
