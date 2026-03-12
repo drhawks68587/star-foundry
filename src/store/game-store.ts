@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId, GameMode } from '@/types/game-state';
+import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId, GameMode, SectorPerkId } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
 import { PLANET_TYPES_BY_ID } from '@/data/planets';
 import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
@@ -12,7 +12,10 @@ import { setAssemblyRecipe as setAssemblyRecipeCore } from '@/core/departments/a
 import { sellResource } from '@/core/departments/credits';
 import { unlockTech as unlockTechCore } from '@/core/departments/research';
 import { saveToLocalStorage, loadFromLocalStorage } from '@/core/save/save';
-import { canExpand, performExpansion, buyEpSkill as buyEpSkillCore } from '@/core/departments/prestige';
+import { canExpand, performExpansion, buyEpSkill as buyEpSkillCore, canSectorConquest, performSectorConquest as performSectorConquestCore, buySectorPerk as buySectorPerkCore } from '@/core/departments/prestige';
+import { buyWarehouseUpgrade as buyWarehouseUpgradeCore, buyConveyorUpgrade as buyConveyorUpgradeCore } from '@/core/departments/logistics';
+import { buyTurretUpgrade as buyTurretUpgradeCore, buyWallUpgrade as buyWallUpgradeCore } from '@/core/departments/defense';
+import { startExpedition as startExpeditionCore } from '@/core/departments/exploration';
 
 type GameStore = GameState & {
   tickOnce(): void;
@@ -33,6 +36,13 @@ type GameStore = GameState & {
   expandSolarSystem(): void;
   buyEpSkill(skillId: EpSkillId): void;
   setGameMode(mode: GameMode): void;
+  buyWarehouseUpgrade(): void;
+  buyConveyorUpgrade(): void;
+  buyTurretUpgrade(): void;
+  buyWallUpgrade(): void;
+  startExpedition(): void;
+  performSectorConquest(): void;
+  buySectorPerk(perkId: SectorPerkId): void;
 };
 
 function withPlanet(
@@ -142,7 +152,8 @@ export const useGameStore = create<GameStore>((set, get) => ({
   unlockTech(nodeId: TechNodeId) {
     set((s) => {
       const planet = s.planets[s.activePlanetId];
-      const updated = unlockTechCore(planet, nodeId);
+      const costMult = s.sectorConquest?.unlockedPerks?.fast_research ? 0.8 : 1.0;
+      const updated = unlockTechCore(planet, nodeId, costMult);
       if (!updated) return s;
       return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
     });
@@ -208,5 +219,65 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setGameMode(mode: GameMode) {
     set((s) => ({ ...s, settings: { mode } }));
+  },
+
+  buyWarehouseUpgrade() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = buyWarehouseUpgradeCore(planet);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyConveyorUpgrade() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = buyConveyorUpgradeCore(planet);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyTurretUpgrade() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = buyTurretUpgradeCore(planet);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyWallUpgrade() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = buyWallUpgradeCore(planet);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  startExpedition() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = startExpeditionCore(planet);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  performSectorConquest() {
+    set((s) => {
+      if (!canSectorConquest(s as GameState)) return s;
+      return performSectorConquestCore(s as GameState) as GameStore;
+    });
+  },
+
+  buySectorPerk(perkId: SectorPerkId) {
+    set((s) => {
+      const updated = buySectorPerkCore(s.sectorConquest, perkId);
+      if (!updated) return s;
+      return { ...s, sectorConquest: updated };
+    });
   },
 }));

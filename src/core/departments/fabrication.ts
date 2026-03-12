@@ -17,7 +17,7 @@ export function setFabricationRecipe(planet: PlanetState, recipeId: string | nul
   return { ...planet, fabrication: { activeRecipeId: recipeId, progressTicks: 0 } };
 }
 
-export function tickFabrication(planet: PlanetState, isPowered = true): PlanetState {
+export function tickFabrication(planet: PlanetState, isPowered = true, speedMultiplier = 1.0): PlanetState {
   if (!isPowered) return planet;
   const { activeRecipeId, progressTicks } = planet.fabrication;
   if (!activeRecipeId) return planet;
@@ -36,10 +36,9 @@ export function tickFabrication(planet: PlanetState, isPowered = true): PlanetSt
   }
 
   const next = progressTicks + 1;
-  const effectiveDuration = Math.max(
-    1,
-    recipe.durationTicks - (planet.tech.unlockedNodes.fabrication_speed_1 ? 1 : 0)
-  );
+  // Apply tech speed bonus then conveyor multiplier
+  const baseDuration = recipe.durationTicks - (planet.tech.unlockedNodes.fabrication_speed_1 ? 1 : 0);
+  const effectiveDuration = Math.max(1, Math.ceil(baseDuration * speedMultiplier));
 
   // Batch complete — deliver output
   if (next >= effectiveDuration) {

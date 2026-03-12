@@ -11,6 +11,9 @@ function migratePlanet(raw: Record<string, unknown>): PlanetState {
     tech: (raw.tech as PlanetState['tech']) ?? { researchPoints: 0, unlockedNodes: {} },
     assembly: (raw.assembly as PlanetState['assembly']) ?? { activeRecipeId: null, progressTicks: 0 },
     colony: (raw.colony as PlanetState['colony']) ?? { population: 2, maxPopulation: 5, growthTickCount: 0 },
+    logistics: (raw.logistics as PlanetState['logistics']) ?? { warehouseLevel: 0, conveyorLevel: 0 },
+    defense: (raw.defense as PlanetState['defense']) ?? { turretLevel: 0, wallLevel: 0, raidTickCount: 0, raidsSurvived: 0, raidsLost: 0 },
+    exploration: (raw.exploration as PlanetState['exploration']) ?? { expeditionActive: false, expeditionTickCount: 0, expeditionsCompleted: 0, discoveries: [] },
   } as PlanetState;
 }
 
@@ -38,7 +41,8 @@ export function deserialize(raw: string | null | undefined): GameState | null {
       allTimeBestCredits: 0,
     };
     const settings = parsed.settings ?? { mode: 'standard' };
-    return { ...parsed, planets, colonizedPlanetIds, prestige, settings } as GameState;
+    const sectorConquest = parsed.sectorConquest ?? { sectorConquestCount: 0, totalSectorPoints: 0, spentSectorPoints: 0, unlockedPerks: {} };
+    return { ...parsed, planets, colonizedPlanetIds, prestige, sectorConquest, settings } as GameState;
   } catch {
     return null;
   }

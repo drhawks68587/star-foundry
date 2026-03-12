@@ -72,3 +72,86 @@ export const COLONY_EXPANSION_BONUS = 5;
 
 /** Research point multiplier from research_lab tech */
 export const RESEARCH_LAB_MULTIPLIER = 1.5;
+
+// ── Logistics ────────────────────────────────────────────────────
+/** Base storage per resource before warehouse upgrades */
+export const BASE_STORAGE_CAPACITY = 200;
+
+/** Additional storage per warehouse level */
+export const WAREHOUSE_LEVEL_BONUS = 400;
+
+/** Max warehouse level */
+export const MAX_WAREHOUSE_LEVEL = 3;
+
+/** Credit cost per warehouse level [lv1, lv2, lv3] */
+export const WAREHOUSE_COSTS = [200, 500, 1200] as const;
+
+/** Max conveyor level */
+export const MAX_CONVEYOR_LEVEL = 2;
+
+/** Credit cost per conveyor level [lv1, lv2] */
+export const CONVEYOR_COSTS = [150, 400] as const;
+
+/** Fabrication duration multiplier reduction per conveyor level */
+export const CONVEYOR_SPEED_BONUS_PER_LEVEL = 0.2;
+
+// ── Defense ──────────────────────────────────────────────────────
+/** Ticks between alien raid events in Standard mode */
+export const RAID_INTERVAL_TICKS = 300;
+
+/** Base raid strength at first raid */
+export const BASE_RAID_STRENGTH = 10;
+
+/** Raid strength growth per raid survived (linear escalation) */
+export const RAID_STRENGTH_GROWTH = 5;
+
+/** Defense rating added per turret level */
+export const TURRET_DEFENSE_PER_LEVEL = 15;
+
+/** Defense rating added per wall level */
+export const WALL_DEFENSE_PER_LEVEL = 10;
+
+/** Credit cost per turret level [lv1, lv2, lv3] */
+export const TURRET_COSTS = [100, 300, 700] as const;
+
+/** Credit cost per wall level [lv1, lv2] */
+export const WALL_COSTS = [150, 400] as const;
+
+/** Max turret level */
+export const MAX_TURRET_LEVEL = 3;
+
+/** Max wall level */
+export const MAX_WALL_LEVEL = 2;
+
+/** Resources lost per slot when a raid succeeds */
+export const RAID_RESOURCE_LOSS = 20;
+
+// ── Exploration ──────────────────────────────────────────────────
+/** Credits cost to launch an expedition */
+export const EXPEDITION_COST = 50;
+
+/** Ticks until an expedition returns */
+export const EXPEDITION_DURATION_TICKS = 60;
+
+/** Iron ore granted on a resource discovery */
+export const EXPLORATION_RESOURCE_GRANT = 30;
+
+/** Research points granted on an RP discovery */
+export const EXPLORATION_RP_GRANT = 25;
+
+/** Credits granted on a credits discovery */
+export const EXPLORATION_CREDITS_GRANT = 100;
+
+/** Max entries kept in the discovery history */
+export const MAX_DISCOVERY_HISTORY = 5;
+
+// ── Sector Conquest ───────────────────────────────────────────────
+/** Solar system expansions required before Sector Conquest unlocks */
+export const SECTOR_CONQUEST_EXPANSION_THRESHOLD = 3;
+
+/** Sector Perk SP costs */
+export const SECTOR_PERK_COSTS: Record<string, number> = {
+  auto_colonize: 3,
+  fast_research: 5,
+  sector_mining_boost: 10,
+};

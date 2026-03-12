@@ -21,19 +21,20 @@ export function tickResearchPoints(planet: PlanetState): PlanetState {
  * - prerequisites not unlocked
  * - insufficient research points
  */
-export function unlockTech(planet: PlanetState, nodeId: TechNodeId): PlanetState | null {
+export function unlockTech(planet: PlanetState, nodeId: TechNodeId, costMultiplier = 1.0): PlanetState | null {
   const node = TECH_BY_ID[nodeId];
 
   if (!node) return null;
   if (planet.tech.unlockedNodes[nodeId]) return null;
   if (!node.requires.every((req) => planet.tech.unlockedNodes[req])) return null;
-  if (planet.tech.researchPoints < node.cost) return null;
+  const effectiveCost = Math.max(1, Math.floor(node.cost * costMultiplier));
+  if (planet.tech.researchPoints < effectiveCost) return null;
 
   let updated: PlanetState = {
     ...planet,
     tech: {
       ...planet.tech,
-      researchPoints: planet.tech.researchPoints - node.cost,
+      researchPoints: planet.tech.researchPoints - effectiveCost,
       unlockedNodes: { ...planet.tech.unlockedNodes, [nodeId]: true },
     },
   };

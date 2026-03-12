@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { calculateEp, canExpand, performExpansion, buyEpSkill } from '@/core/departments/prestige';
+import { calculateEp, canExpand, performExpansion, buyEpSkill, canSectorConquest, performSectorConquest, buySectorPerk, computePrestigeMultipliers } from '@/core/departments/prestige';
 import { createInitialState } from '@/core/state';
+import type { SectorConquestState } from '@/types/game-state';
 
 describe('Prestige EP calculation', () => {
   it('returns 0 EP for credits below 1000', () => {
@@ -68,5 +69,87 @@ describe('EP skill purchase', () => {
     const prestige = { expansionCount: 1, totalEp: 20, spentEp: 5, unlockedSkills: { swift_mining: true }, allTimeBestCredits: 10_000 };
     const result = buyEpSkill(prestige, 'swift_mining');
     expect(result).toBeNull();
+  });
+});
+
+describe('Sector Conquest', () => {
+  function makeStateWith3Expansions() {
+    const state = createInitialState();
+    return {
+      ...state,
+      prestige: { ...state.prestige, expansionCount: 3, totalEp: 20, spentEp: 0, allTimeBestCredits: 999999 },
+    };
+  }
+
+  it('canSectorConquest returns false if expansionCount < 3', () => {
+    const state = { ...createInitialState(), prestige: { ...createInitialState().prestige, expansionCount: 2 } };
+    expect(canSectorConquest(state)).toBe(false);
+  });
+
+  it('canSectorConquest returns true when expansionCount >= 3', () => {
+    expect(canSectorConquest(makeStateWith3Expansions())).toBe(true);
+  });
+
+  it('performSectorConquest converts EP to SP and resets prestige', () => {
+    const state = makeStateWith3Expansions(); // totalEp=20, spentEp=0
+    const result = performSectorConquest(state);
+    expect(result.sectorConquest.totalSectorPoints).toBe(20);
+    expect(result.prestige.totalEp).toBe(0);
+    expect(result.prestige.spentEp).toBe(0);
+    expect(result.prestige.expansionCount).toBe(0);
+    expect(result.sectorConquest.sectorConquestCount).toBe(1);
+  });
+
+  it('performSectorConquest resets active planet to fresh state', () => {
+    const state = makeStateWith3Expansions();
+    const result = performSectorConquest(state);
+    const planet = result.planets[result.activePlanetId];
+    expect(planet.credits).toBe(0);
+    expect(planet.mining.workers).toBe(0);
+  });
+});
+
+describe('Sector Perk purchase', () => {
+  const sc: SectorConquestState = {
+    sectorConquestCount: 1,
+    totalSectorPoints: 10,
+    spentSectorPoints: 0,
+    unlockedPerks: {},
+  };
+
+  it('returns null if perk already owned', () => {
+    const owned = { ...sc, unlockedPerks: { auto_colonize: true } };
+    expect(buySectorPerk(owned, 'auto_colonize')).toBeNull();
+  });
+
+  it('returns null if insufficient SP', () => {
+    const broke = { ...sc, totalSectorPoints: 2 };
+    expect(buySectorPerk(broke, 'auto_colonize')).toBeNull(); // costs 3
+  });
+
+  it('purchases perk and deducts SP', () => {
+    const result = buySectorPerk(sc, 'auto_colonize')!;
+    expect(result.spentSectorPoints).toBe(3);
+    expect(result.unlockedPerks.auto_colonize).toBe(true);
+  });
+});
+
+describe('computePrestigeMultipliers with sector perks', () => {
+  it('applies sector_mining_boost (1.5x) when unlocked', () => {
+    const state = createInitialState();
+    const sc: SectorConquestState = {
+      sectorConquestCount: 1,
+      totalSectorPoints: 15,
+      spentSectorPoints: 10,
+      unlockedPerks: { sector_mining_boost: true },
+    };
+    const mults = computePrestigeMultipliers(state.prestige, sc);
+    expect(mults.sectorMiningBoost).toBe(1.5);
+  });
+
+  it('defaults sectorMiningBoost to 1.0 when perk not unlocked', () => {
+    const state = createInitialState();
+    const mults = computePrestigeMultipliers(state.prestige, state.sectorConquest);
+    expect(mults.sectorMiningBoost).toBe(1.0);
   });
 });

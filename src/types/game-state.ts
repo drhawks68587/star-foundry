@@ -57,6 +57,46 @@ export interface PowerState {
   coalPlantTickCount: number;
 }
 
+export interface LogisticsState {
+  /** Warehouse level (0 = base, max 3). Each level adds +400 storage per resource. */
+  warehouseLevel: number;
+  /** Conveyor level (0 = base, max 2). Each level adds +20% fabrication batch speed. */
+  conveyorLevel: number;
+}
+
+export interface DefenseState {
+  /** Turret level (0 = none, max 3). Each level +15 defense rating. */
+  turretLevel: number;
+  /** Wall level (0 = none, max 2). Each level +10 defense rating. */
+  wallLevel: number;
+  /** Tick counter for next raid event */
+  raidTickCount: number;
+  /** Total raids survived (for display) */
+  raidsSurvived: number;
+  /** Total raids lost (for display) */
+  raidsLost: number;
+}
+
+export type DiscoveryType = 'resources' | 'research_points' | 'credits';
+
+export interface Discovery {
+  type: DiscoveryType;
+  amount: number;
+  /** Tick count when discovery was made */
+  discoveredAt: number;
+}
+
+export interface ExplorationState {
+  /** Whether an expedition is currently active */
+  expeditionActive: boolean;
+  /** Ticks elapsed in current expedition */
+  expeditionTickCount: number;
+  /** Total expeditions completed */
+  expeditionsCompleted: number;
+  /** Recent discoveries (last 5) */
+  discoveries: Discovery[];
+}
+
 // ── Tech ────────────────────────────────────────────────────────
 export type TechNodeId =
   | 'mining_yield_1'
@@ -109,6 +149,9 @@ export interface PlanetState {
   assembly: AssemblyState;
   colony: ColonyState;
   power: PowerState;
+  logistics: LogisticsState;
+  defense: DefenseState;
+  exploration: ExplorationState;
   tech: TechState;
   tickCount: number;
   lastSavedAt: number; // Date.now() ms
@@ -121,6 +164,7 @@ export interface PrestigeMultipliers {
   colonyGrowthInterval: number;  // expert_workers: 40, else 60
   powerCapacity: number;         // power_surplus: 1.2, else 1.0
   sellPriceMultiplier: number;   // credits_multiplier: 2.0, else 1.0
+  sectorMiningBoost: number;     // sector_mining_boost perk: 1.5, else 1.0
 }
 
 export const DEFAULT_PRESTIGE_MULTIPLIERS: PrestigeMultipliers = {
@@ -129,6 +173,7 @@ export const DEFAULT_PRESTIGE_MULTIPLIERS: PrestigeMultipliers = {
   colonyGrowthInterval: 60,
   powerCapacity: 1.0,
   sellPriceMultiplier: 1.0,
+  sectorMiningBoost: 1.0,
 };
 
 // ── Prestige ─────────────────────────────────────────────────────
@@ -152,8 +197,25 @@ export interface PrestigeState {
   allTimeBestCredits: number;
 }
 
+// ── Sector Conquest (Prestige Layer 2) ──────────────────────────
+export type SectorPerkId =
+  | 'auto_colonize'        // 3 SP: First colonization per run is free
+  | 'fast_research'        // 5 SP: Research costs -20%
+  | 'sector_mining_boost'; // 10 SP: +50% mining output globally
+
+export interface SectorConquestState {
+  /** Number of sector conquests performed */
+  sectorConquestCount: number;
+  /** Total sector points earned (cumulative) */
+  totalSectorPoints: number;
+  /** Sector points spent on perks */
+  spentSectorPoints: number;
+  /** Purchased sector perks */
+  unlockedPerks: Partial<Record<SectorPerkId, boolean>>;
+}
+
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings' | 'logistics' | 'defense' | 'exploration';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */
@@ -182,6 +244,7 @@ export interface GameState {
   colonizedPlanetIds: string[];
   planets: Record<string, PlanetState>;
   prestige: PrestigeState;
+  sectorConquest: SectorConquestState;
   settings: GameSettings;
   ui: UiState;
 }
