@@ -21,7 +21,11 @@ export function getPowerCapacity(planet: PlanetState): number {
   return capacity;
 }
 
-/** Total power demand from all active departments (MW). */
+/**
+ * Total power demand from all active departments (MW).
+ * For display purposes only — use canPowerSmelting/canPowerFabrication for gating decisions,
+ * as they apply mining-first priority ordering rather than simple sum comparison.
+ */
 export function getPowerDemand(planet: PlanetState): number {
   let demand = planet.mining.workers * POWER_PER_MINER;
   if (planet.smelting.activeRecipeId !== null) demand += POWER_SMELTING_ACTIVE;
