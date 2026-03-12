@@ -14,6 +14,9 @@ import { ColonyPanel } from '@/ui/panels/ColonyPanel';
 import { PlanetPanel } from '@/ui/panels/PlanetPanel';
 import { PrestigePanel } from '@/ui/panels/PrestigePanel';
 import { SettingsPanel } from '@/ui/panels/SettingsPanel';
+import { LogisticsPanel } from '@/ui/panels/LogisticsPanel';
+import { DefensePanel } from '@/ui/panels/DefensePanel';
+import { ExplorationPanel } from '@/ui/panels/ExplorationPanel';
 
 export function Layout() {
   const activePanel = useGameStore((s) => s.ui.activePanel);
@@ -39,6 +42,9 @@ export function Layout() {
           {activePanel === 'research' && <ResearchPanel />}
           {activePanel === 'planets' && <PlanetPanel />}
           {activePanel === 'prestige' && <PrestigePanel />}
+          {activePanel === 'logistics' && <LogisticsPanel />}
+          {activePanel === 'defense' && <DefensePanel />}
+          {activePanel === 'exploration' && <ExplorationPanel />}
           {activePanel === 'settings' && <SettingsPanel />}
         </main>
       </div>
