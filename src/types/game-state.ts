@@ -64,7 +64,14 @@ export type TechNodeId =
   | 'miner_slot_2'
   | 'fabrication_speed_1'
   | 'gear_value_1'
-  | 'coal_plant_upgrade';
+  | 'coal_plant_upgrade'
+  | 'copper_mining'
+  | 'steel_alloy'
+  | 'solar_panel'
+  | 'circuit_fab'
+  | 'assembly_dept'
+  | 'research_lab'
+  | 'colony_expansion_1';
 
 export interface TechState {
   /** Accumulated research points */

@@ -8,6 +8,7 @@ import {
   POWER_FABRICATION_ACTIVE,
   ASSEMBLY_POWER_COST,
   COAL_PLANT_COAL_CADENCE,
+  SOLAR_PANEL_MW,
 } from '@/core/constants';
 
 /** Total power generation capacity for this planet (MW). */
@@ -18,6 +19,9 @@ export function getPowerCapacity(planet: PlanetState): number {
     if (planet.tech?.unlockedNodes?.coal_plant_upgrade) {
       capacity += COAL_PLANT_UPGRADE_BONUS;
     }
+  }
+  if (planet.tech?.unlockedNodes?.solar_panel) {
+    capacity += SOLAR_PANEL_MW;
   }
   return capacity;
 }

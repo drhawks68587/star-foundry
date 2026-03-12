@@ -8,9 +8,10 @@ import type { TechNodeId } from '@/types/game-state';
 const ERA_CONFIG: Record<TechEra, { label: string; color: string }> = {
   frontier: { label: 'Frontier Era', color: 'text-blue-400' },
   industrial: { label: 'Industrial Era', color: 'text-orange-400' },
+  electric: { label: 'Electric Era', color: 'text-yellow-400' },
 };
 
-const ERAS: TechEra[] = ['frontier', 'industrial'];
+const ERAS: TechEra[] = ['frontier', 'industrial', 'electric'];
 
 /** Displays the full tech tree grouped by era, allowing the player to spend RP. */
 export function ResearchPanel() {

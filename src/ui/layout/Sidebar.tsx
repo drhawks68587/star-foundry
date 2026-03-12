@@ -6,6 +6,8 @@ const NAV = [
   { id: 'mining' as ActivePanel, label: 'Mining', icon: '⛏', activeClass: 'text-blue-400 bg-blue-950 border-blue-500' },
   { id: 'smelting' as ActivePanel, label: 'Smelting', icon: '🔥', activeClass: 'text-orange-400 bg-orange-950 border-orange-500' },
   { id: 'fabrication' as ActivePanel, label: 'Fabrication', icon: '⚙', activeClass: 'text-slate-200 bg-slate-700 border-slate-500' },
+  { id: 'assembly' as ActivePanel, label: 'Assembly', icon: '🏭', activeClass: 'text-purple-400 bg-purple-950 border-purple-500' },
+  { id: 'colony' as ActivePanel, label: 'Colony', icon: '🏘', activeClass: 'text-green-400 bg-green-950 border-green-500' },
   { id: 'inventory' as ActivePanel, label: 'Inventory', icon: '📦', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
   { id: 'power' as ActivePanel, label: 'Power', icon: '⚡', activeClass: 'text-green-400 bg-green-950 border-green-600' },
   { id: 'research' as ActivePanel, label: 'Research', icon: '🔬', activeClass: 'text-purple-400 bg-purple-950 border-purple-600' },

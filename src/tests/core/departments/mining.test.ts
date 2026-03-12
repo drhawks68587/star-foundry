@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { clickMine, tickMining, buyMiner } from '@/core/departments/mining';
 import { createInitialPlanet } from '@/core/state';
-import { CLICK_MINE_AMOUNT, FIRST_MINER_COST, MINER_ORE_PER_TICK } from '@/core/constants';
+import { CLICK_MINE_AMOUNT, FIRST_MINER_COST, MINER_ORE_PER_TICK, COPPER_MINE_CADENCE } from '@/core/constants';
 import type { PlanetState } from '@/types/game-state';
 
 describe('clickMine', () => {
@@ -88,5 +88,45 @@ describe('tickMining with coal_cadence_1 tech', () => {
     expect(result.inventory.coal ?? 0).toBe(0);
     result = tickMining(result); // tick 2 — coal! (2 % 2 === 0)
     expect(result.inventory.coal ?? 0).toBe(1);
+  });
+});
+
+describe('tickMining with copper_mining tech', () => {
+  it('does not produce copper_ore without copper_mining tech', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
+    };
+    // Run through COPPER_MINE_CADENCE ticks — no copper should appear
+    let result = p;
+    for (let i = 0; i < COPPER_MINE_CADENCE; i++) result = tickMining(result);
+    expect(result.inventory.copper_ore ?? 0).toBe(0);
+  });
+
+  it('produces copper_ore every COPPER_MINE_CADENCE ticks with copper_mining unlocked', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
+      tech: { researchPoints: 0, unlockedNodes: { copper_mining: true } },
+    };
+    // Tick 1..4: no copper yet (COPPER_MINE_CADENCE = 5)
+    let result = p;
+    for (let i = 0; i < COPPER_MINE_CADENCE - 1; i++) result = tickMining(result);
+    expect(result.inventory.copper_ore ?? 0).toBe(0);
+
+    // Tick 5: copper produced
+    result = tickMining(result);
+    expect(result.inventory.copper_ore).toBe(1);
+  });
+
+  it('scales copper_ore output with worker count', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      mining: { workers: 2, maxWorkers: 2, tickCount: 0 },
+      tech: { researchPoints: 0, unlockedNodes: { copper_mining: true } },
+    };
+    let result = p;
+    for (let i = 0; i < COPPER_MINE_CADENCE; i++) result = tickMining(result);
+    expect(result.inventory.copper_ore).toBe(2);
   });
 });

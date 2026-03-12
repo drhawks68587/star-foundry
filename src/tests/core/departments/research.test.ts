@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { createInitialPlanet } from '@/core/state';
 import type { PlanetState } from '@/types/game-state';
 import { tickResearchPoints, unlockTech } from '@/core/departments/research';
-import { RP_PER_TICK } from '@/core/constants';
+import { RP_PER_TICK, RESEARCH_LAB_MULTIPLIER, COLONY_EXPANSION_BONUS } from '@/core/constants';
 
 describe('tickResearchPoints', () => {
   it('adds RP_PER_TICK each tick', () => {
@@ -15,6 +15,24 @@ describe('tickResearchPoints', () => {
     let p = createInitialPlanet('t', 'T');
     for (let i = 0; i < 10; i++) p = tickResearchPoints(p);
     expect(p.tech.researchPoints).toBe(10 * RP_PER_TICK);
+  });
+
+  it('applies RESEARCH_LAB_MULTIPLIER when research_lab is unlocked', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      tech: { researchPoints: 0, unlockedNodes: { research_lab: true } },
+    };
+    const result = tickResearchPoints(p);
+    expect(result.tech.researchPoints).toBe(RP_PER_TICK * RESEARCH_LAB_MULTIPLIER);
+  });
+
+  it('accumulates at 1.5x rate over multiple ticks with research_lab', () => {
+    let p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      tech: { researchPoints: 0, unlockedNodes: { research_lab: true } },
+    };
+    for (let i = 0; i < 10; i++) p = tickResearchPoints(p);
+    expect(p.tech.researchPoints).toBe(10 * RP_PER_TICK * RESEARCH_LAB_MULTIPLIER);
   });
 });
 
@@ -70,5 +88,28 @@ describe('unlockTech', () => {
     const result = unlockTech(p, 'coal_cadence_1'); // costs 15
     expect(result!.mining.maxWorkers).toBe(1); // unchanged
     expect(result!.tech.unlockedNodes.coal_cadence_1).toBe(true);
+  });
+
+  it('unlocking colony_expansion_1 increases maxPopulation by COLONY_EXPANSION_BONUS', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      tech: { researchPoints: 50, unlockedNodes: { copper_mining: true } },
+    };
+    const basePop = p.colony.maxPopulation;
+    const result = unlockTech(p, 'colony_expansion_1'); // costs 45, prereq: copper_mining
+    expect(result).not.toBeNull();
+    expect(result!.colony.maxPopulation).toBe(basePop + COLONY_EXPANSION_BONUS);
+    expect(result!.tech.unlockedNodes.colony_expansion_1).toBe(true);
+  });
+
+  it('unlocking copper_mining marks the node without side-effects', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      tech: { researchPoints: 20, unlockedNodes: { coal_plant_upgrade: true } },
+    };
+    const result = unlockTech(p, 'copper_mining'); // costs 15, prereq: coal_plant_upgrade
+    expect(result).not.toBeNull();
+    expect(result!.tech.unlockedNodes.copper_mining).toBe(true);
+    expect(result!.tech.researchPoints).toBe(5);
   });
 });

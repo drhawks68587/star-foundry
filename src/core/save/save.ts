@@ -8,6 +8,8 @@ function migratePlanet(raw: Record<string, unknown>): PlanetState {
     ...raw,
     power: (raw.power as PlanetState['power']) ?? { coalPlantPurchased: false, coalPlantTickCount: 0 },
     tech: (raw.tech as PlanetState['tech']) ?? { researchPoints: 0, unlockedNodes: {} },
+    assembly: (raw.assembly as PlanetState['assembly']) ?? { activeRecipeId: null, progressTicks: 0 },
+    colony: (raw.colony as PlanetState['colony']) ?? { population: 2, maxPopulation: 5, growthTickCount: 0 },
   } as PlanetState;
 }
 

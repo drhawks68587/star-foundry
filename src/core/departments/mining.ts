@@ -4,6 +4,7 @@ import {
   MINER_ORE_PER_TICK,
   MINER_COAL_EVERY_N_TICKS,
   FIRST_MINER_COST,
+  COPPER_MINE_CADENCE,
 } from '@/core/constants';
 
 function add(inv: Inventory, id: ResourceId, amount: number): Inventory {
@@ -24,6 +25,11 @@ export function tickMining(planet: PlanetState): PlanetState {
 
   if (nextTick % coalCadence === 0) {
     inv = add(inv, 'coal', planet.mining.workers);
+  }
+
+  // Copper ore when copper_mining tech is unlocked
+  if (planet.tech.unlockedNodes.copper_mining && nextTick % COPPER_MINE_CADENCE === 0) {
+    inv = add(inv, 'copper_ore', planet.mining.workers);
   }
 
   return { ...planet, inventory: inv, mining: { ...planet.mining, tickCount: nextTick } };

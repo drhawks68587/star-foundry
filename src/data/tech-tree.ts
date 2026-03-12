@@ -1,7 +1,7 @@
 import type { TechNodeId } from '@/types/game-state';
 
 /** Research era that groups related tech nodes */
-export type TechEra = 'frontier' | 'industrial';
+export type TechEra = 'frontier' | 'industrial' | 'electric';
 
 /** A single node in the technology tree */
 export interface TechNode {
@@ -65,6 +65,63 @@ export const TECH_TREE: TechNode[] = [
     era: 'industrial',
     cost: 80,
     requires: ['gear_value_1'],
+  },
+  // ── Electric Era ──────────────────────────────────────────────
+  {
+    id: 'copper_mining',
+    name: 'Copper Seams',
+    description: 'Miners discover copper deposits. Each miner produces 1 copper ore every 5 ticks.',
+    era: 'electric',
+    cost: 15,
+    requires: ['coal_plant_upgrade'],
+  },
+  {
+    id: 'steel_alloy',
+    name: 'Steel Alloy',
+    description: 'Smelt iron ingots with coal to produce stronger steel ingots.',
+    era: 'electric',
+    cost: 20,
+    requires: ['copper_mining'],
+  },
+  {
+    id: 'solar_panel',
+    name: 'Solar Array',
+    description: 'Install solar panels for +15 MW clean power. No coal required.',
+    era: 'electric',
+    cost: 30,
+    requires: ['coal_plant_upgrade'],
+  },
+  {
+    id: 'circuit_fab',
+    name: 'Circuit Fabrication',
+    description: 'Recipes for electronic circuits (copper ingot + iron gear → circuit).',
+    era: 'electric',
+    cost: 35,
+    requires: ['steel_alloy'],
+  },
+  {
+    id: 'assembly_dept',
+    name: 'Assembly Line',
+    description: 'Activate the Assembly department for advanced product manufacturing.',
+    era: 'electric',
+    cost: 40,
+    requires: ['circuit_fab'],
+  },
+  {
+    id: 'research_lab',
+    name: 'Research Laboratory',
+    description: 'Dedicated research facilities generate RP 50% faster.',
+    era: 'electric',
+    cost: 50,
+    requires: ['solar_panel'],
+  },
+  {
+    id: 'colony_expansion_1',
+    name: 'Colony Expansion',
+    description: 'Build additional housing. Max population +5.',
+    era: 'electric',
+    cost: 45,
+    requires: ['copper_mining'],
   },
 ];
 

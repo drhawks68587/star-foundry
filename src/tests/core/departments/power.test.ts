@@ -31,6 +31,23 @@ describe('getPowerCapacity', () => {
     };
     expect(getPowerCapacity(p)).toBe(35);
   });
+
+  it('returns 25 with solar_panel tech and no coal plant (10+15)', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      tech: { researchPoints: 0, unlockedNodes: { solar_panel: true } },
+    };
+    expect(getPowerCapacity(p)).toBe(25);
+  });
+
+  it('returns 50 with coal plant + coal_plant_upgrade + solar_panel (10+15+10+15)', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      power: { coalPlantPurchased: true, coalPlantTickCount: 0 },
+      tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true, solar_panel: true } },
+    };
+    expect(getPowerCapacity(p)).toBe(50);
+  });
 });
 
 describe('getPowerDemand', () => {
