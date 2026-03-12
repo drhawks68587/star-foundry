@@ -2,12 +2,11 @@ import React from 'react';
 import { useGameStore } from '@/store/game-store';
 import { Panel } from '@/ui/shared/Panel';
 import { Button } from '@/ui/shared/Button';
-import { COAL_PLANT_COST, MANUAL_GENERATOR_POWER, COAL_PLANT_POWER } from '@/core/constants';
+import { COAL_PLANT_COST, MANUAL_GENERATOR_POWER, COAL_PLANT_POWER, POWER_PER_MINER, POWER_SMELTING_ACTIVE, POWER_FABRICATION_ACTIVE } from '@/core/constants';
 import { getPowerCapacity, getPowerDemand } from '@/core/departments/power';
 
 export function PowerPanel() {
   const planet = useGameStore((s) => s.planets[s.activePlanetId]);
-  const credits = useGameStore((s) => s.planets[s.activePlanetId].credits);
   const buyCoalPlant = useGameStore((s) => s.buyCoalPlant);
 
   const capacity = getPowerCapacity(planet);
@@ -15,7 +14,7 @@ export function PowerPanel() {
   const surplus = capacity - demand;
   const surplusColor = surplus >= 0 ? 'text-green-400' : 'text-red-400';
   const surplusText = surplus >= 0 ? `+${surplus} surplus` : `${surplus} deficit`;
-  const canBuy = !planet.power.coalPlantPurchased && credits >= COAL_PLANT_COST;
+  const canBuy = !planet.power.coalPlantPurchased && planet.credits >= COAL_PLANT_COST;
 
   return (
     <div className="space-y-4 max-w-2xl">
@@ -82,19 +81,19 @@ export function PowerPanel() {
               <span className="text-slate-400">
                 Mining ({planet.mining.workers} worker{planet.mining.workers > 1 ? 's' : ''})
               </span>
-              <span className="font-mono text-orange-400">-{planet.mining.workers * 2} MW</span>
+              <span className="font-mono text-orange-400">-{planet.mining.workers * POWER_PER_MINER} MW</span>
             </div>
           )}
           {planet.smelting.activeRecipeId && (
             <div className="flex justify-between py-1">
               <span className="text-slate-400">Smelting</span>
-              <span className="font-mono text-orange-400">-4 MW</span>
+              <span className="font-mono text-orange-400">-{POWER_SMELTING_ACTIVE} MW</span>
             </div>
           )}
           {planet.fabrication.activeRecipeId && (
             <div className="flex justify-between py-1">
               <span className="text-slate-400">Fabrication</span>
-              <span className="font-mono text-orange-400">-4 MW</span>
+              <span className="font-mono text-orange-400">-{POWER_FABRICATION_ACTIVE} MW</span>
             </div>
           )}
           {demand === 0 && <div className="text-slate-600 text-xs">No active consumers.</div>}
