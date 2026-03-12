@@ -36,9 +36,11 @@ export function tickFabrication(planet: PlanetState, isPowered = true): PlanetSt
   }
 
   const next = progressTicks + 1;
+  const effectiveDuration =
+    recipe.durationTicks - (planet.tech.unlockedNodes.fabrication_speed_1 ? 1 : 0);
 
   // Batch complete — deliver output
-  if (next >= recipe.durationTicks) {
+  if (next >= effectiveDuration) {
     return {
       ...planet,
       inventory: applyInputs(planet.inventory, recipe.outputs, 1),

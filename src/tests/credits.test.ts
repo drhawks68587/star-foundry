@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { sellResource } from '@/core/departments/credits';
 import { createInitialPlanet } from '@/core/state';
+import type { PlanetState } from '@/types/game-state';
 
 describe('sellResource', () => {
   it('sells iron_ingot for 10 credits each', () => {
@@ -25,5 +26,15 @@ describe('sellResource', () => {
     const after = sellResource(p, 'iron_ingot', 999);
     expect(after.credits).toBe(30); // 3 × 10C
     expect(after.inventory.iron_ingot).toBe(0);
+  });
+
+  it('applies gear_value_1 bonus when selling iron_gear (+20C)', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      inventory: { iron_gear: 1 },
+      tech: { researchPoints: 0, unlockedNodes: { gear_value_1: true } },
+    };
+    const result = sellResource(p, 'iron_gear', 1);
+    expect(result.credits).toBe(70); // 50 base + 20 bonus
   });
 });

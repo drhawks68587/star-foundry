@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { clickMine, tickMining, buyMiner } from '@/core/departments/mining';
 import { createInitialPlanet } from '@/core/state';
 import { CLICK_MINE_AMOUNT, FIRST_MINER_COST, MINER_ORE_PER_TICK } from '@/core/constants';
+import type { PlanetState } from '@/types/game-state';
 
 describe('clickMine', () => {
   it('adds iron_ore on each click', () => {
@@ -56,5 +57,36 @@ describe('buyMiner', () => {
       mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
     };
     expect(buyMiner(p)).toBeNull();
+  });
+});
+
+describe('clickMine with tech', () => {
+  it('mines 1 ore without mining_yield_1', () => {
+    const p = createInitialPlanet('t', 'T');
+    const result = clickMine(p);
+    expect(result.inventory.iron_ore).toBe(1);
+  });
+
+  it('mines 2 ore with mining_yield_1 unlocked', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      tech: { researchPoints: 0, unlockedNodes: { mining_yield_1: true } },
+    };
+    const result = clickMine(p);
+    expect(result.inventory.iron_ore).toBe(2);
+  });
+});
+
+describe('tickMining with coal_cadence_1 tech', () => {
+  it('produces coal every 2 ticks with coal_cadence_1 unlocked', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
+      tech: { researchPoints: 0, unlockedNodes: { coal_cadence_1: true } },
+    };
+    let result = tickMining(p); // tick 1 — no coal yet (1 % 2 !== 0)
+    expect(result.inventory.coal ?? 0).toBe(0);
+    result = tickMining(result); // tick 2 — coal! (2 % 2 === 0)
+    expect(result.inventory.coal ?? 0).toBe(1);
   });
 });

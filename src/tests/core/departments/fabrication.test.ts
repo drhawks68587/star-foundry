@@ -67,3 +67,24 @@ describe('tickFabrication', () => {
     expect(after.inventory.iron_ingot).toBe(8); // 10 - 1 - 1
   });
 });
+
+describe('tickFabrication with fabrication_speed_1 tech', () => {
+  it('completes iron_gear batch in 4 ticks instead of 5 with tech', () => {
+    const p: PlanetState = {
+      ...createInitialPlanet('t', 'T'),
+      inventory: { iron_ingot: 5 },
+      fabrication: { activeRecipeId: 'fab_iron_gear', progressTicks: 0 },
+      tech: { researchPoints: 0, unlockedNodes: { fabrication_speed_1: true } },
+    };
+    // Tick 1: starts batch (consumes iron_ingot), progressTicks=1
+    // Tick 2: progressTicks=2
+    // Tick 3: progressTicks=3 — NOT complete (need 4 ticks total)
+    let result = p;
+    for (let i = 0; i < 3; i++) result = tickFabrication(result);
+    expect(result.inventory.iron_gear ?? 0).toBe(0);
+
+    // Tick 4: next=4 >= effectiveDuration(4) → complete!
+    result = tickFabrication(result);
+    expect(result.inventory.iron_gear ?? 0).toBe(1);
+  });
+});

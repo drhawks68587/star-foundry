@@ -11,16 +11,18 @@ function add(inv: Inventory, id: ResourceId, amount: number): Inventory {
 }
 
 export function clickMine(planet: PlanetState): PlanetState {
-  return { ...planet, inventory: add(planet.inventory, 'iron_ore', CLICK_MINE_AMOUNT) };
+  const amount = planet.tech.unlockedNodes.mining_yield_1 ? 2 : CLICK_MINE_AMOUNT;
+  return { ...planet, inventory: add(planet.inventory, 'iron_ore', amount) };
 }
 
 export function tickMining(planet: PlanetState): PlanetState {
   if (planet.mining.workers === 0) return planet;
 
   const nextTick = planet.mining.tickCount + 1;
+  const coalCadence = planet.tech.unlockedNodes.coal_cadence_1 ? 2 : MINER_COAL_EVERY_N_TICKS;
   let inv = add(planet.inventory, 'iron_ore', MINER_ORE_PER_TICK * planet.mining.workers);
 
-  if (nextTick % MINER_COAL_EVERY_N_TICKS === 0) {
+  if (nextTick % coalCadence === 0) {
     inv = add(inv, 'coal', planet.mining.workers);
   }
 
