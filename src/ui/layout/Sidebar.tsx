@@ -12,6 +12,7 @@ const NAV = [
   { id: 'power' as ActivePanel, label: 'Power', icon: '⚡', activeClass: 'text-green-400 bg-green-950 border-green-600' },
   { id: 'research' as ActivePanel, label: 'Research', icon: '🔬', activeClass: 'text-purple-400 bg-purple-950 border-purple-600' },
   { id: 'planets' as ActivePanel, label: 'Planets', icon: '🪐', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
+  { id: 'prestige' as ActivePanel, label: 'Prestige', icon: '🌟', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
 ];
 
 export function Sidebar() {
