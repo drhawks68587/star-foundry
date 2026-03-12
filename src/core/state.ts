@@ -19,6 +19,6 @@ export function createInitialState(): GameState {
   return {
     activePlanetId: 'planet-1',
     planets: { 'planet-1': planet },
-    ui: { activePanel: 'mining', loaded: false },
+    ui: { activePanel: 'mining', loaded: false, offlineGains: null },
   };
 }

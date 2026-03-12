@@ -6,6 +6,7 @@ import { MiningPanel } from '@/ui/panels/MiningPanel';
 import { SmeltingPanel } from '@/ui/panels/SmeltingPanel';
 import { FabricationPanel } from '@/ui/panels/FabricationPanel';
 import { InventoryPanel } from '@/ui/panels/InventoryPanel';
+import { OfflineModal } from '@/ui/shared/OfflineModal';
 
 export function Layout() {
   const activePanel = useGameStore((s) => s.ui.activePanel);
@@ -27,6 +28,7 @@ export function Layout() {
           {activePanel === 'inventory' && <InventoryPanel />}
         </main>
       </div>
+    <OfflineModal />
     </div>
   );
 }

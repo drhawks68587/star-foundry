@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { GameState, ActivePanel } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
+import { TICK_MS, OFFLINE_CAP_HOURS } from '@/core/constants';
 import { createInitialState } from '@/core/state';
 import { tick, calculateOfflineProgress } from '@/core/engine/tick';
 import { clickMine, buyMiner } from '@/core/departments/mining';
@@ -19,6 +20,7 @@ type GameStore = GameState & {
   setSmeltingRecipe(recipeId: string | null): void;
   setFabricationRecipe(recipeId: string | null): void;
   sellResource(resourceId: string, amount: number): void;
+  dismissOfflineModal(): void;
 };
 
 function withPlanet(
@@ -41,10 +43,26 @@ export const useGameStore = create<GameStore>((set, get) => ({
     const saved = loadFromLocalStorage();
     if (saved) {
       const planet = saved.planets[saved.activePlanetId];
-      const withOffline = calculateOfflineProgress(saved, planet?.lastSavedAt ?? Date.now());
-      set({ ...(withOffline as GameStore), ui: { ...withOffline.ui, loaded: true } });
+      const lastSavedAt = planet?.lastSavedAt ?? Date.now();
+      const capMs = OFFLINE_CAP_HOURS * 60 * 60 * 1000;
+      const elapsed = Math.min(Date.now() - lastSavedAt, capMs);
+      const ticks = Math.floor(elapsed / TICK_MS);
+
+      const withOffline = calculateOfflineProgress(saved, lastSavedAt);
+
+      const beforeCredits = saved.planets[saved.activePlanetId]?.credits ?? 0;
+      const afterCredits = withOffline.planets[withOffline.activePlanetId]?.credits ?? 0;
+      const creditsGained = afterCredits - beforeCredits;
+
+      // Only show modal if meaningful offline time elapsed (> 10 ticks)
+      const offlineGains = ticks > 10 ? { ticks, creditsGained } : null;
+
+      set({
+        ...(withOffline as GameStore),
+        ui: { ...withOffline.ui, loaded: true, offlineGains },
+      });
     } else {
-      set((s) => ({ ...s, ui: { ...s.ui, loaded: true } }));
+      set((s) => ({ ...s, ui: { ...s.ui, loaded: true, offlineGains: null } }));
     }
   },
 
@@ -85,5 +103,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   sellResource(resourceId: string, amount: number) {
     set((s) => ({ ...s, ...withPlanet(s, (p) => sellResource(p, resourceId, amount)) }));
+  },
+
+  dismissOfflineModal() {
+    set((s) => ({ ...s, ui: { ...s.ui, offlineGains: null } }));
   },
 }));

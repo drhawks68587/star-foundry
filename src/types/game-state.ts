@@ -43,9 +43,17 @@ export interface PlanetState {
 // ── UI ──────────────────────────────────────────────────────────
 export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory';
 
+export interface OfflineGains {
+  /** Ticks simulated during offline period */
+  ticks: number;
+  /** Credits delta earned while offline */
+  creditsGained: number;
+}
+
 export interface UiState {
   activePanel: ActivePanel;
   loaded: boolean;
+  offlineGains: OfflineGains | null;
 }
 
 // ── Root game state ─────────────────────────────────────────────
