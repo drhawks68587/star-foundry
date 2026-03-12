@@ -14,9 +14,15 @@ function formatDuration(ticks: number): string {
 
 export function OfflineModal() {
   const offlineGains = useGameStore((s) => s.ui.offlineGains);
+  const planets = useGameStore((s) => s.planets);
   const dismiss = useGameStore((s) => s.dismissOfflineModal);
 
   if (!offlineGains) return null;
+
+  const planetEntries = offlineGains.byPlanet
+    ? Object.entries(offlineGains.byPlanet).filter(([, v]) => v > 0)
+    : [];
+  const showBreakdown = planetEntries.length > 1;
 
   return (
     <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
@@ -32,12 +38,28 @@ export function OfflineModal() {
             <span className="text-sm text-slate-400">Time away</span>
             <span className="font-mono text-slate-200">{formatDuration(offlineGains.ticks)}</span>
           </div>
-          <div className="flex justify-between items-center py-2">
+          <div className="flex justify-between items-center py-2 border-b border-slate-700">
             <span className="text-sm text-slate-400">Credits earned</span>
             <span className="font-mono text-yellow-400 font-bold">
               +{offlineGains.creditsGained.toLocaleString()}C
             </span>
           </div>
+
+          {showBreakdown && (
+            <div className="space-y-1">
+              <div className="text-xs text-slate-500 uppercase tracking-wider mb-1">By Colony</div>
+              {planetEntries.map(([planetId, credits]) => (
+                <div key={planetId} className="flex justify-between items-center py-0.5">
+                  <span className="text-xs text-slate-400">
+                    {planets[planetId]?.name ?? planetId}
+                  </span>
+                  <span className="font-mono text-xs text-yellow-500">
+                    +{credits.toLocaleString()}C
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <Button onClick={dismiss} variant="primary" className="w-full">

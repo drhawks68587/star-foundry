@@ -93,8 +93,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const afterCredits = withOffline.planets[withOffline.activePlanetId]?.credits ?? 0;
       const creditsGained = afterCredits - beforeCredits;
 
+      // Build per-planet credit breakdown
+      const byPlanet: Record<string, number> = {};
+      for (const id of Object.keys(withOffline.planets)) {
+        const before = saved.planets[id]?.credits ?? 0;
+        const after = withOffline.planets[id]?.credits ?? 0;
+        const delta = after - before;
+        if (delta > 0) byPlanet[id] = delta;
+      }
+
       // Only show modal if meaningful offline time elapsed (> 10 ticks)
-      const offlineGains = ticks > 10 ? { ticks, creditsGained } : null;
+      const offlineGains = ticks > 10 ? { ticks, creditsGained, byPlanet } : null;
 
       set({
         ...(withOffline as GameStore),
