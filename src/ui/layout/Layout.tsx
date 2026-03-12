@@ -20,6 +20,7 @@ import { ExplorationPanel } from '@/ui/panels/ExplorationPanel';
 import { AchievementPanel } from '@/ui/panels/AchievementPanel';
 import { GalaxyPanel } from '@/ui/panels/GalaxyPanel';
 import { ChallengePanel } from '@/ui/panels/ChallengePanel';
+import { DevPanel } from '@/ui/panels/DevPanel';
 import { TutorialOverlay } from '@/ui/shared/TutorialOverlay';
 
 export function Layout() {
@@ -53,6 +54,7 @@ export function Layout() {
           {activePanel === 'galaxy' && <GalaxyPanel />}
           {activePanel === 'challenge' && <ChallengePanel />}
           {activePanel === 'settings' && <SettingsPanel />}
+          {activePanel === 'dev' && <DevPanel />}
         </main>
       </div>
     <OfflineModal />

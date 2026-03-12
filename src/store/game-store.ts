@@ -20,7 +20,9 @@ import { canGalacticExpand, performGalacticExpansion as performGalacticExpansion
 import { buyInfluencePerk as buyInfluencePerkCore } from '@/core/departments/achievements';
 import { startChallenge as startChallengeCore } from '@/core/departments/challenge';
 import { advanceTutorial as advanceTutorialCore, dismissTutorial as dismissTutorialCore } from '@/core/departments/tutorial';
-import { NUCLEAR_REACTOR_COST, FUSION_PLANT_COST, ANTIMATTER_ENGINE_COST, QUICK_START_BONUS } from '@/core/constants';
+import { NUCLEAR_REACTOR_COST, FUSION_PLANT_COST, ANTIMATTER_ENGINE_COST, QUICK_START_BONUS, TICK_MS as _TICK_MS } from '@/core/constants';
+import { TECH_TREE } from '@/data/tech-tree';
+import type { ResourceId } from '@/types/game-state';
 
 type GameStore = GameState & {
   tickOnce(): void;
@@ -60,6 +62,14 @@ type GameStore = GameState & {
   exportSave(): string;
   importSave(json: string): boolean;
   hardReset(): void;
+  // Dev tools
+  devGrantResource(resourceId: ResourceId, amount: number): void;
+  devGrantCredits(amount: number): void;
+  devGrantRP(amount: number): void;
+  devUnlockAllTech(): void;
+  devUnlockTech(nodeId: TechNodeId): void;
+  devSetTickSpeed(multiplier: number): void;
+  devSetPopulation(pop: number): void;
 };
 
 function withPlanet(
@@ -395,5 +405,57 @@ export const useGameStore = create<GameStore>((set, get) => ({
     hardReset();
     const fresh = createInitialState();
     set({ ...(fresh as GameStore), ui: { ...fresh.ui, loaded: true } });
+  },
+
+  // ── Dev tools ─────────────────────────────────────────────────
+  devGrantResource(resourceId: ResourceId, amount: number) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const current = planet.inventory[resourceId] ?? 0;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: { ...planet, inventory: { ...planet.inventory, [resourceId]: current + amount } } } };
+    });
+  },
+
+  devGrantCredits(amount: number) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: { ...planet, credits: planet.credits + amount } } };
+    });
+  },
+
+  devGrantRP(amount: number) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: { ...planet, tech: { ...planet.tech, researchPoints: planet.tech.researchPoints + amount } } } };
+    });
+  },
+
+  devUnlockAllTech() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const allNodes: Partial<Record<TechNodeId, boolean>> = {};
+      for (const node of TECH_TREE) allNodes[node.id] = true;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: { ...planet, tech: { ...planet.tech, unlockedNodes: { ...planet.tech.unlockedNodes, ...allNodes } } } } };
+    });
+  },
+
+  devUnlockTech(nodeId: TechNodeId) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: { ...planet, tech: { ...planet.tech, unlockedNodes: { ...planet.tech.unlockedNodes, [nodeId]: true } } } } };
+    });
+  },
+
+  devSetTickSpeed(multiplier: number) {
+    // Store the multiplier — the game loop reads it
+    set((s) => ({ ...s, _devTickMultiplier: multiplier }));
+  },
+
+  devSetPopulation(pop: number) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const maxPop = Math.max(planet.colony.maxPopulation, pop);
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: { ...planet, colony: { ...planet.colony, population: pop, maxPopulation: maxPop } } } };
+    });
   },
 }));

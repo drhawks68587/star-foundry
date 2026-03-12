@@ -305,7 +305,7 @@ export interface TutorialState {
 }
 
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings' | 'logistics' | 'defense' | 'exploration' | 'achievements' | 'galaxy' | 'challenge';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings' | 'logistics' | 'defense' | 'exploration' | 'achievements' | 'galaxy' | 'challenge' | 'dev';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */

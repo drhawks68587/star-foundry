@@ -20,6 +20,7 @@ const NAV = [
   { id: 'galaxy' as ActivePanel, label: 'Galaxy', icon: '🌌', activeClass: 'text-indigo-400 bg-indigo-950 border-indigo-500' },
   { id: 'challenge' as ActivePanel, label: 'Challenges', icon: '⚔️', activeClass: 'text-red-400 bg-red-950 border-red-500' },
   { id: 'settings' as ActivePanel, label: 'Settings', icon: '⚙', activeClass: 'text-slate-400 bg-slate-700 border-slate-500' },
+  { id: 'dev' as ActivePanel, label: 'Dev Tools', icon: '🔧', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
 ];
 
 export function Sidebar() {

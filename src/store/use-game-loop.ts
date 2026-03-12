@@ -14,7 +14,11 @@ export function useGameLoop() {
 
     useGameStore.getState().load();
 
-    tickRef.current = setInterval(() => useGameStore.getState().tickOnce(), TICK_MS);
+    tickRef.current = setInterval(() => {
+      const s = useGameStore.getState();
+      const mult = (s as any)._devTickMultiplier ?? 1;
+      for (let i = 0; i < mult; i++) s.tickOnce();
+    }, TICK_MS);
     saveRef.current = setInterval(() => useGameStore.getState().save(), AUTO_SAVE_MS);
 
     return () => {
