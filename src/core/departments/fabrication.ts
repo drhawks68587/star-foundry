@@ -17,7 +17,8 @@ export function setFabricationRecipe(planet: PlanetState, recipeId: string | nul
   return { ...planet, fabrication: { activeRecipeId: recipeId, progressTicks: 0 } };
 }
 
-export function tickFabrication(planet: PlanetState): PlanetState {
+export function tickFabrication(planet: PlanetState, isPowered = true): PlanetState {
+  if (!isPowered) return planet;
   const { activeRecipeId, progressTicks } = planet.fabrication;
   if (!activeRecipeId) return planet;
 

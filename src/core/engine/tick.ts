@@ -3,12 +3,14 @@ import { TICK_MS, OFFLINE_CAP_HOURS } from '@/core/constants';
 import { tickMining } from '@/core/departments/mining';
 import { tickSmelting } from '@/core/departments/smelting';
 import { tickFabrication } from '@/core/departments/fabrication';
+import { tickCoalPlant, canPowerSmelting, canPowerFabrication } from '@/core/departments/power';
 
 function tickPlanet(planet: PlanetState): PlanetState {
   let p = planet;
   p = tickMining(p);
-  p = tickSmelting(p);
-  p = tickFabrication(p);
+  p = tickCoalPlant(p);
+  p = tickSmelting(p, canPowerSmelting(p));
+  p = tickFabrication(p, canPowerFabrication(p));
   return { ...p, tickCount: p.tickCount + 1 };
 }
 

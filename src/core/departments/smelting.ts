@@ -17,7 +17,8 @@ export function setSmeltingRecipe(planet: PlanetState, recipeId: string | null):
   return { ...planet, smelting: { activeRecipeId: recipeId, progressTicks: 0 } };
 }
 
-export function tickSmelting(planet: PlanetState): PlanetState {
+export function tickSmelting(planet: PlanetState, isPowered = true): PlanetState {
+  if (!isPowered) return planet;
   const { activeRecipeId, progressTicks } = planet.smelting;
   if (!activeRecipeId) return planet;
 
