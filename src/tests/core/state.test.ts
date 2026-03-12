@@ -26,4 +26,17 @@ describe('createInitialState', () => {
     expect(state.ui.activePanel).toBe('mining');
     expect(state.ui.loaded).toBe(false);
   });
+
+  it('starts with assembly idle (no active recipe, zero progress)', () => {
+    const planet = createInitialState().planets['planet-1'];
+    expect(planet.assembly.activeRecipeId).toBeNull();
+    expect(planet.assembly.progressTicks).toBe(0);
+  });
+
+  it('starts colony with default population and housing', () => {
+    const planet = createInitialState().planets['planet-1'];
+    expect(planet.colony.population).toBe(2);
+    expect(planet.colony.maxPopulation).toBe(5);
+    expect(planet.colony.growthTickCount).toBe(0);
+  });
 });

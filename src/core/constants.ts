@@ -48,3 +48,15 @@ export const RP_PER_TICK = 1;
 
 /** Iron gear sell price bonus from gear_value_1 tech node */
 export const GEAR_VALUE_BONUS = 20;
+
+/** Power demand when assembly is active (MW) */
+export const ASSEMBLY_POWER_COST = 6;
+
+/** Ticks between +1 population growth events */
+export const COLONY_GROWTH_TICKS = 60;
+
+/** Starting workforce for a new colony */
+export const COLONY_STARTING_POPULATION = 2;
+
+/** Starting housing capacity for a new colony */
+export const COLONY_STARTING_MAX_POPULATION = 5;
