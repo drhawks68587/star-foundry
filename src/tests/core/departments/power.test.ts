@@ -18,7 +18,7 @@ describe('getPowerCapacity', () => {
   it('returns 25 with coal plant purchased (10+15)', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
-      power: { coalPlantPurchased: true, coalPlantTickCount: 0 },
+      power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
     };
     expect(getPowerCapacity(p)).toBe(25);
   });
@@ -26,7 +26,7 @@ describe('getPowerCapacity', () => {
   it('returns 35 with coal plant + coal_plant_upgrade tech (10+15+10)', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
-      power: { coalPlantPurchased: true, coalPlantTickCount: 0 },
+      power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
       tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true } },
     };
     expect(getPowerCapacity(p)).toBe(35);
@@ -43,7 +43,7 @@ describe('getPowerCapacity', () => {
   it('returns 50 with coal plant + coal_plant_upgrade + solar_panel (10+15+10+15)', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
-      power: { coalPlantPurchased: true, coalPlantTickCount: 0 },
+      power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
       tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true, solar_panel: true } },
     };
     expect(getPowerCapacity(p)).toBe(50);
@@ -142,7 +142,7 @@ describe('canPowerFabrication', () => {
       mining: { workers: 2, maxWorkers: 2, tickCount: 0 },
       smelting: { activeRecipeId: 'smelt_iron_ingot', progressTicks: 0 },
       fabrication: { activeRecipeId: 'fab_iron_gear', progressTicks: 0 },
-      power: { coalPlantPurchased: true, coalPlantTickCount: 0 },
+      power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
     };
     // capacity=25, mining=4, available=21; for fab: 21-4=17 >= 4 → true
     expect(canPowerFabrication(p)).toBe(true);
@@ -169,7 +169,7 @@ describe('tickCoalPlant', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       inventory: { coal: 5 },
-      power: { coalPlantPurchased: true, coalPlantTickCount: 0 },
+      power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
     };
     const result = tickCoalPlant(p);
     expect(result.power.coalPlantTickCount).toBe(1);
@@ -180,7 +180,7 @@ describe('tickCoalPlant', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       inventory: { coal: 5 },
-      power: { coalPlantPurchased: true, coalPlantTickCount: 2 }, // next tick is 3
+      power: { coalPlantPurchased: true, coalPlantTickCount: 2, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false }, // next tick is 3
     };
     const result = tickCoalPlant(p);
     expect(result.power.coalPlantTickCount).toBe(0);
@@ -191,7 +191,7 @@ describe('tickCoalPlant', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       inventory: { coal: 0 },
-      power: { coalPlantPurchased: true, coalPlantTickCount: 2 },
+      power: { coalPlantPurchased: true, coalPlantTickCount: 2, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
     };
     const result = tickCoalPlant(p);
     expect(result.power.coalPlantTickCount).toBe(0);

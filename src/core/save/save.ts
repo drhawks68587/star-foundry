@@ -7,7 +7,14 @@ function migratePlanet(raw: Record<string, unknown>): PlanetState {
   return {
     ...raw,
     typeId: (raw.typeId as PlanetState['typeId']) ?? 'rocky',
-    power: (raw.power as PlanetState['power']) ?? { coalPlantPurchased: false, coalPlantTickCount: 0 },
+    power: {
+      coalPlantPurchased: false,
+      coalPlantTickCount: 0,
+      nuclearReactorPurchased: false,
+      fusionPlantPurchased: false,
+      antimatterEnginePurchased: false,
+      ...((raw.power as object) ?? {}),
+    } as PlanetState['power'],
     tech: (raw.tech as PlanetState['tech']) ?? { researchPoints: 0, unlockedNodes: {} },
     assembly: (raw.assembly as PlanetState['assembly']) ?? { activeRecipeId: null, progressTicks: 0 },
     colony: (raw.colony as PlanetState['colony']) ?? { population: 2, maxPopulation: 5, growthTickCount: 0 },
@@ -42,7 +49,11 @@ export function deserialize(raw: string | null | undefined): GameState | null {
     };
     const settings = parsed.settings ?? { mode: 'standard' };
     const sectorConquest = parsed.sectorConquest ?? { sectorConquestCount: 0, totalSectorPoints: 0, spentSectorPoints: 0, unlockedPerks: {} };
-    return { ...parsed, planets, colonizedPlanetIds, prestige, sectorConquest, settings } as GameState;
+    const galacticExpansion = parsed.galacticExpansion ?? { galacticExpansionCount: 0, totalGalacticPoints: 0, spentGalacticPoints: 0, unlockedPerks: {} };
+    const achievements = parsed.achievements ?? { earned: {}, totalInfluence: 0, spentInfluence: 0, unlockedPerks: {} };
+    const challenge = parsed.challenge ?? { activeChallenge: null, challengeStartTick: 0, completedChallenges: {} };
+    const tutorial = parsed.tutorial ?? { currentStep: 0, dismissed: false };
+    return { ...parsed, planets, colonizedPlanetIds, prestige, sectorConquest, galacticExpansion, achievements, challenge, tutorial, settings } as GameState;
   } catch {
     return null;
   }
@@ -54,4 +65,16 @@ export function saveToLocalStorage(state: GameState): void {
 
 export function loadFromLocalStorage(): GameState | null {
   try { return deserialize(localStorage.getItem(SAVE_KEY)); } catch { return null; }
+}
+
+export function exportSave(state: GameState): string {
+  return serialize(state);
+}
+
+export function importSave(json: string): GameState | null {
+  return deserialize(json);
+}
+
+export function hardReset(): void {
+  try { localStorage.removeItem(SAVE_KEY); } catch { /* ignore */ }
 }

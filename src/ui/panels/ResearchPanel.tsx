@@ -9,9 +9,12 @@ const ERA_CONFIG: Record<TechEra, { label: string; color: string }> = {
   frontier: { label: 'Frontier Era', color: 'text-blue-400' },
   industrial: { label: 'Industrial Era', color: 'text-orange-400' },
   electric: { label: 'Electric Era', color: 'text-yellow-400' },
+  automation: { label: 'Automation Era', color: 'text-green-400' },
+  space: { label: 'Space Era', color: 'text-sky-400' },
+  stellar: { label: 'Stellar Era', color: 'text-purple-400' },
 };
 
-const ERAS: TechEra[] = ['frontier', 'industrial', 'electric'];
+const ERAS: TechEra[] = ['frontier', 'industrial', 'electric', 'automation', 'space', 'stellar'];
 
 /** Displays the full tech tree grouped by era, allowing the player to spend RP. */
 export function ResearchPanel() {

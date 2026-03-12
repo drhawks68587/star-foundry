@@ -1,7 +1,7 @@
 import type { TechNodeId } from '@/types/game-state';
 
 /** Research era that groups related tech nodes */
-export type TechEra = 'frontier' | 'industrial' | 'electric';
+export type TechEra = 'frontier' | 'industrial' | 'electric' | 'automation' | 'space' | 'stellar';
 
 /** A single node in the technology tree */
 export interface TechNode {
@@ -122,6 +122,97 @@ export const TECH_TREE: TechNode[] = [
     era: 'electric',
     cost: 45,
     requires: ['copper_mining'],
+  },
+  // ── Automation Era ────────────────────────────────────────────
+  {
+    id: 'robotics_lab',
+    name: 'Robotics Lab',
+    description: 'Robotic workers supplement your crew. Mining output +50%.',
+    era: 'automation',
+    cost: 120,
+    requires: ['assembly_dept', 'research_lab'],
+  },
+  {
+    id: 'drone_mining',
+    name: 'Drone Mining',
+    description: 'Autonomous drones mine copper and iron twice as fast.',
+    era: 'automation',
+    cost: 150,
+    requires: ['robotics_lab'],
+  },
+  {
+    id: 'fabrication_auto',
+    name: 'Auto Fabrication',
+    description: 'Automated assembly lines cut fabrication time by 30%.',
+    era: 'automation',
+    cost: 180,
+    requires: ['robotics_lab'],
+  },
+  {
+    id: 'auto_defense',
+    name: 'Automated Defenses',
+    description: 'AI-controlled turrets. Defense rating +25 passively.',
+    era: 'automation',
+    cost: 200,
+    requires: ['drone_mining'],
+  },
+  // ── Space Era ─────────────────────────────────────────────────
+  {
+    id: 'orbital_station',
+    name: 'Orbital Station',
+    description: 'Orbital platform boosts all production 20% across this planet.',
+    era: 'space',
+    cost: 350,
+    requires: ['fabrication_auto', 'auto_defense'],
+  },
+  {
+    id: 'research_satellite',
+    name: 'Research Satellite',
+    description: 'Orbital research arrays. RP generation +100%.',
+    era: 'space',
+    cost: 400,
+    requires: ['orbital_station'],
+  },
+  {
+    id: 'nuclear_reactor',
+    name: 'Nuclear Reactor',
+    description: 'Fission power plant. Unlocks the Nuclear Reactor purchase (+50 MW).',
+    era: 'space',
+    cost: 300,
+    requires: ['orbital_station'],
+  },
+  {
+    id: 'multi_planet_link',
+    name: 'Multi-Planet Link',
+    description: 'Quantum comm relays. Credits from all planets flow to active planet.',
+    era: 'space',
+    cost: 500,
+    requires: ['research_satellite'],
+  },
+  // ── Stellar Era ───────────────────────────────────────────────
+  {
+    id: 'dyson_sphere',
+    name: 'Dyson Sphere',
+    description: 'Megastructure harnesses the star. Unlocks Fusion Plant (+150 MW).',
+    era: 'stellar',
+    cost: 1000,
+    requires: ['multi_planet_link', 'nuclear_reactor'],
+  },
+  {
+    id: 'stellar_forge',
+    name: 'Stellar Forge',
+    description: 'Use stellar energy to produce all resources 2x faster.',
+    era: 'stellar',
+    cost: 1200,
+    requires: ['dyson_sphere'],
+  },
+  {
+    id: 'endgame_ascension',
+    name: 'Ascension Protocol',
+    description: 'Transcend physical limits. Unlocks Antimatter Engine (+500 MW) and Galactic Expansion.',
+    era: 'stellar',
+    cost: 2000,
+    requires: ['stellar_forge'],
   },
 ];
 

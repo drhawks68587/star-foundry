@@ -55,6 +55,12 @@ export interface PowerState {
   coalPlantPurchased: boolean;
   /** Internal tick counter for coal consumption cadence */
   coalPlantTickCount: number;
+  /** Whether the nuclear reactor has been purchased (requires nuclear_reactor tech) */
+  nuclearReactorPurchased: boolean;
+  /** Whether the fusion plant has been purchased (requires dyson_sphere tech) */
+  fusionPlantPurchased: boolean;
+  /** Whether the antimatter engine has been purchased (requires endgame_ascension tech) */
+  antimatterEnginePurchased: boolean;
 }
 
 export interface LogisticsState {
@@ -111,7 +117,21 @@ export type TechNodeId =
   | 'circuit_fab'
   | 'assembly_dept'
   | 'research_lab'
-  | 'colony_expansion_1';
+  | 'colony_expansion_1'
+  // Automation era
+  | 'robotics_lab'
+  | 'drone_mining'
+  | 'auto_defense'
+  | 'fabrication_auto'
+  // Space era
+  | 'orbital_station'
+  | 'research_satellite'
+  | 'multi_planet_link'
+  | 'nuclear_reactor'
+  // Stellar era
+  | 'dyson_sphere'
+  | 'stellar_forge'
+  | 'endgame_ascension';
 
 export interface TechState {
   /** Accumulated research points */
@@ -214,14 +234,88 @@ export interface SectorConquestState {
   unlockedPerks: Partial<Record<SectorPerkId, boolean>>;
 }
 
+// ── Galactic Expansion (Prestige Layer 3) ────────────────────────
+export type GalacticPerkId =
+  | 'galactic_trade'       // 5 GP: +30% sell prices galaxy-wide
+  | 'megastructure_boost'  // 10 GP: +50% power from Dyson Sphere / Antimatter Engine
+  | 'eternal_empire';      // 25 GP: All prestige layers give +10% more points
+
+export interface GalacticExpansionState {
+  /** Number of galactic expansions performed */
+  galacticExpansionCount: number;
+  /** Total Galactic Points ever earned */
+  totalGalacticPoints: number;
+  /** GP spent on perks */
+  spentGalacticPoints: number;
+  /** Purchased galactic perks */
+  unlockedPerks: Partial<Record<GalacticPerkId, boolean>>;
+}
+
+// ── Achievements ─────────────────────────────────────────────────
+export type AchievementId =
+  | 'first_credit'       // Earn first credit
+  | 'first_worker'       // Hire first worker
+  | 'credits_1k'         // Earn 1,000 credits
+  | 'credits_10k'        // Earn 10,000 credits
+  | 'credits_100k'       // Earn 100,000 credits
+  | 'first_prestige'     // Perform first Solar System Expansion
+  | 'sector_conqueror'   // Perform first Sector Conquest
+  | 'fully_automated'    // Unlock all automation era tech
+  | 'stellar_era'        // Unlock any Stellar era tech
+  | 'expedition_10';     // Complete 10 expeditions
+
+export type InfluencePerkId =
+  | 'quick_start'      // 2 Influence: Start with 100 credits
+  | 'research_boost'   // 5 Influence: +50% RP gain permanently
+  | 'lucky_expeditions'; // 10 Influence: Expeditions always return credits
+
+export interface AchievementState {
+  /** Earned achievement IDs */
+  earned: Partial<Record<AchievementId, boolean>>;
+  /** Total Influence currency earned */
+  totalInfluence: number;
+  /** Influence spent on perks */
+  spentInfluence: number;
+  /** Purchased influence perks */
+  unlockedPerks: Partial<Record<InfluencePerkId, boolean>>;
+}
+
+// ── Challenge Mode ───────────────────────────────────────────────
+export type ChallengeModifierId =
+  | 'limited_workers'   // Max 2 workers
+  | 'hostile_planet'    // Raids every 60 ticks (5x normal)
+  | 'resource_scarcity' // Mining output halved
+  | 'speed_run';        // Reach 10K credits within 300 ticks
+
+export interface ChallengeState {
+  /** Currently active challenge, null if none */
+  activeChallenge: ChallengeModifierId | null;
+  /** Tick count when challenge was started */
+  challengeStartTick: number;
+  /** Completed challenges */
+  completedChallenges: Partial<Record<ChallengeModifierId, boolean>>;
+}
+
+// ── Tutorial ─────────────────────────────────────────────────────
+export interface TutorialState {
+  /** Current directive step (0 = first, 8 = last) */
+  currentStep: number;
+  /** Whether the player has dismissed the tutorial */
+  dismissed: boolean;
+}
+
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings' | 'logistics' | 'defense' | 'exploration';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings' | 'logistics' | 'defense' | 'exploration' | 'achievements' | 'galaxy' | 'challenge';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */
   ticks: number;
   /** Credits delta earned while offline */
   creditsGained: number;
+  /** Per-department resources gained (optional, for detailed summary) */
+  resourcesGained?: Partial<Record<string, number>>;
+  /** Per-planet credit breakdown */
+  byPlanet?: Record<string, number>;
 }
 
 export interface UiState {
@@ -245,6 +339,10 @@ export interface GameState {
   planets: Record<string, PlanetState>;
   prestige: PrestigeState;
   sectorConquest: SectorConquestState;
+  galacticExpansion: GalacticExpansionState;
+  achievements: AchievementState;
+  challenge: ChallengeState;
+  tutorial: TutorialState;
   settings: GameSettings;
   ui: UiState;
 }

@@ -145,6 +145,47 @@ export const EXPLORATION_CREDITS_GRANT = 100;
 /** Max entries kept in the discovery history */
 export const MAX_DISCOVERY_HISTORY = 5;
 
+// ── New power sources ─────────────────────────────────────────────
+/** Credits cost to purchase the nuclear reactor */
+export const NUCLEAR_REACTOR_COST = 2000;
+
+/** Power capacity from the nuclear reactor (MW) */
+export const NUCLEAR_REACTOR_MW = 50;
+
+/** Credits cost to purchase the fusion plant */
+export const FUSION_PLANT_COST = 10000;
+
+/** Power capacity from the fusion plant (MW) */
+export const FUSION_PLANT_MW = 150;
+
+/** Credits cost to purchase the antimatter engine */
+export const ANTIMATTER_ENGINE_COST = 50000;
+
+/** Power capacity from the antimatter engine (MW) */
+export const ANTIMATTER_ENGINE_MW = 500;
+
+// ── Tech effects ──────────────────────────────────────────────────
+/** Mining speed multiplier from robotics_lab tech */
+export const ROBOTICS_LAB_MINING_BONUS = 0.5;
+
+/** Mining speed multiplier from drone_mining tech (applied on top of robotics) */
+export const DRONE_MINING_SPEED_MULT = 2.0;
+
+/** Fabrication speed reduction from fabrication_auto tech */
+export const FABRICATION_AUTO_SPEED_BONUS = 0.3;
+
+/** Defense rating bonus from auto_defense tech */
+export const AUTO_DEFENSE_RATING_BONUS = 25;
+
+/** Production multiplier from orbital_station tech */
+export const ORBITAL_STATION_PRODUCTION_MULT = 1.2;
+
+/** RP multiplier from research_satellite tech */
+export const RESEARCH_SATELLITE_RP_MULT = 2.0;
+
+/** Production speed multiplier from stellar_forge tech */
+export const STELLAR_FORGE_SPEED_MULT = 2.0;
+
 // ── Sector Conquest ───────────────────────────────────────────────
 /** Solar system expansions required before Sector Conquest unlocks */
 export const SECTOR_CONQUEST_EXPANSION_THRESHOLD = 3;
@@ -155,3 +196,50 @@ export const SECTOR_PERK_COSTS: Record<string, number> = {
   fast_research: 5,
   sector_mining_boost: 10,
 };
+
+// ── Galactic Expansion (Layer 3) ──────────────────────────────────
+/** Sector conquests required to unlock Galactic Expansion */
+export const GALACTIC_EXPANSION_SECTOR_THRESHOLD = 2;
+
+/** GP earned per Sector Conquest converted */
+export const GP_PER_SECTOR_CONQUEST = 10;
+
+/** Galactic Perk GP costs */
+export const GALACTIC_PERK_COSTS: Record<string, number> = {
+  galactic_trade: 5,
+  megastructure_boost: 10,
+  eternal_empire: 25,
+};
+
+// ── Achievements & Influence ──────────────────────────────────────
+/** Influence earned per achievement */
+export const INFLUENCE_PER_ACHIEVEMENT = 1;
+
+/** Influence Perk costs */
+export const INFLUENCE_PERK_COSTS: Record<string, number> = {
+  quick_start: 2,
+  research_boost: 5,
+  lucky_expeditions: 10,
+};
+
+/** Starting credits bonus from quick_start perk */
+export const QUICK_START_BONUS = 100;
+
+/** RP multiplier from research_boost influence perk */
+export const RESEARCH_BOOST_MULT = 1.5;
+
+// ── Challenge Mode ────────────────────────────────────────────────
+/** Ticks for a challenge to complete (non-speed-run) */
+export const CHALLENGE_DURATION_TICKS = 300;
+
+/** Credits target for speed_run challenge */
+export const SPEED_RUN_TARGET = 10000;
+
+/** Tick limit for speed_run challenge */
+export const SPEED_RUN_TICK_LIMIT = 300;
+
+/** Raid interval for hostile_planet challenge */
+export const HOSTILE_PLANET_RAID_INTERVAL = 60;
+
+/** Mining output multiplier for resource_scarcity challenge */
+export const RESOURCE_SCARCITY_MULT = 0.5;
