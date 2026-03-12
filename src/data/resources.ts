@@ -34,4 +34,40 @@ export const RESOURCES: Record<ResourceId, ResourceDef> = {
     color: 'text-blue-300',
     sellPrice: 50,
   },
+  copper_ore: {
+    id: 'copper_ore',
+    name: 'Copper Ore',
+    color: 'text-orange-400',
+    sellPrice: 1,
+  },
+  copper_ingot: {
+    id: 'copper_ingot',
+    name: 'Copper Ingot',
+    color: 'text-orange-300',
+    sellPrice: 8,
+  },
+  steel_ingot: {
+    id: 'steel_ingot',
+    name: 'Steel Ingot',
+    color: 'text-slate-200',
+    sellPrice: 20,
+  },
+  circuit: {
+    id: 'circuit',
+    name: 'Circuit',
+    color: 'text-emerald-400',
+    sellPrice: 80,
+  },
+  steel_plate: {
+    id: 'steel_plate',
+    name: 'Steel Plate',
+    color: 'text-slate-300',
+    sellPrice: 35,
+  },
+  automation_unit: {
+    id: 'automation_unit',
+    name: 'Automation Unit',
+    color: 'text-purple-400',
+    sellPrice: 500,
+  },
 };

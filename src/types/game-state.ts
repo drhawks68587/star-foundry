@@ -1,7 +1,17 @@
 import Decimal from 'break_infinity.js';
 
 // ── Resource inventory ──────────────────────────────────────────
-export type ResourceId = 'iron_ore' | 'coal' | 'iron_ingot' | 'iron_gear';
+export type ResourceId =
+  | 'iron_ore'
+  | 'coal'
+  | 'iron_ingot'
+  | 'iron_gear'
+  | 'copper_ore'
+  | 'copper_ingot'
+  | 'steel_ingot'
+  | 'circuit'
+  | 'steel_plate'
+  | 'automation_unit';
 
 /** Inventory stored as plain numbers for JSON serialization.
  *  Use Decimal only in computation, convert back to number for storage. */
@@ -24,6 +34,20 @@ export interface SmeltingState {
 export interface FabricationState {
   activeRecipeId: string | null;
   progressTicks: number;
+}
+
+export interface AssemblyState {
+  activeRecipeId: string | null;
+  progressTicks: number;
+}
+
+export interface ColonyState {
+  /** Total workforce available */
+  population: number;
+  /** Housing capacity */
+  maxPopulation: number;
+  /** Internal timer for growth events */
+  growthTickCount: number;
 }
 
 export interface PowerState {
@@ -59,6 +83,8 @@ export interface PlanetState {
   mining: MiningState;
   smelting: SmeltingState;
   fabrication: FabricationState;
+  assembly: AssemblyState;
+  colony: ColonyState;
   power: PowerState;
   tech: TechState;
   tickCount: number;
@@ -66,7 +92,7 @@ export interface PlanetState {
 }
 
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */
