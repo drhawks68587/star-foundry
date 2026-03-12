@@ -1,6 +1,15 @@
-import type { GameState } from '@/types/game-state';
+import type { GameState, PlanetState } from '@/types/game-state';
 
 const SAVE_KEY = 'star-foundry-v1';
+
+/** Fills in fields added after a save was written, preventing crashes on old saves. */
+function migratePlanet(raw: Record<string, unknown>): PlanetState {
+  return {
+    ...raw,
+    power: (raw.power as PlanetState['power']) ?? { coalPlantPurchased: false, coalPlantTickCount: 0 },
+    tech: (raw.tech as PlanetState['tech']) ?? { researchPoints: 0, unlockedNodes: {} },
+  } as PlanetState;
+}
 
 export function serialize(state: GameState): string {
   return JSON.stringify(state);
@@ -11,7 +20,13 @@ export function deserialize(raw: string | null | undefined): GameState | null {
   try {
     const parsed = JSON.parse(raw) as Partial<GameState>;
     if (!parsed.activePlanetId || !parsed.planets) return null;
-    return parsed as GameState;
+    const planets = Object.fromEntries(
+      Object.entries(parsed.planets).map(([id, planet]) => [
+        id,
+        migratePlanet(planet as unknown as Record<string, unknown>),
+      ])
+    );
+    return { ...parsed, planets } as GameState;
   } catch {
     return null;
   }
