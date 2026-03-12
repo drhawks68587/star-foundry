@@ -15,7 +15,7 @@ function migratePlanet(raw: Record<string, unknown>): PlanetState {
       antimatterEnginePurchased: false,
       ...((raw.power as object) ?? {}),
     } as PlanetState['power'],
-    tech: (raw.tech as PlanetState['tech']) ?? { researchPoints: 0, unlockedNodes: {} },
+    tech: { researchPoints: 0, unlockedNodes: {}, labEquipmentLevel: 0, ...((raw.tech as object) ?? {}) } as PlanetState['tech'],
     assembly: (raw.assembly as PlanetState['assembly']) ?? { activeRecipeId: null, progressTicks: 0 },
     colony: (raw.colony as PlanetState['colony']) ?? { population: 2, maxPopulation: 5, growthTickCount: 0 },
     logistics: (raw.logistics as PlanetState['logistics']) ?? { warehouseLevel: 0, conveyorLevel: 0 },

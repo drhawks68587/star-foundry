@@ -138,6 +138,8 @@ export interface TechState {
   researchPoints: number;
   /** Nodes purchased with RP */
   unlockedNodes: Partial<Record<TechNodeId, boolean>>;
+  /** Lab equipment upgrade level (0-3). Each level boosts RP generation. */
+  labEquipmentLevel: number;
 }
 
 // ── Planet types ────────────────────────────────────────────────

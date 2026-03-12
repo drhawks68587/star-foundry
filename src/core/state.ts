@@ -21,7 +21,7 @@ export function createInitialPlanet(id: string, name: string, typeId: PlanetType
     logistics: { warehouseLevel: 0, conveyorLevel: 0 },
     defense: { turretLevel: 0, wallLevel: 0, raidTickCount: 0, raidsSurvived: 0, raidsLost: 0 },
     exploration: { expeditionActive: false, expeditionTickCount: 0, expeditionsCompleted: 0, discoveries: [] },
-    tech: { researchPoints: 0, unlockedNodes: {} },
+    tech: { researchPoints: 0, unlockedNodes: {}, labEquipmentLevel: 0 },
     tickCount: 0,
     lastSavedAt: Date.now(),
   };

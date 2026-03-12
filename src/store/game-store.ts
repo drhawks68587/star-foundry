@@ -10,7 +10,7 @@ import { setSmeltingRecipe } from '@/core/departments/smelting';
 import { setFabricationRecipe } from '@/core/departments/fabrication';
 import { setAssemblyRecipe as setAssemblyRecipeCore } from '@/core/departments/assembly';
 import { sellResource } from '@/core/departments/credits';
-import { unlockTech as unlockTechCore } from '@/core/departments/research';
+import { unlockTech as unlockTechCore, buyLabEquipment as buyLabEquipmentCore } from '@/core/departments/research';
 import { saveToLocalStorage, loadFromLocalStorage, exportSave, importSave, hardReset } from '@/core/save/save';
 import { canExpand, performExpansion, buyEpSkill as buyEpSkillCore, canSectorConquest, performSectorConquest as performSectorConquestCore, buySectorPerk as buySectorPerkCore } from '@/core/departments/prestige';
 import { buyWarehouseUpgrade as buyWarehouseUpgradeCore, buyConveyorUpgrade as buyConveyorUpgradeCore } from '@/core/departments/logistics';
@@ -38,6 +38,7 @@ type GameStore = GameState & {
   sellResource(resourceId: string, amount: number): void;
   dismissOfflineModal(): void;
   unlockTech(nodeId: TechNodeId): void;
+  buyLabEquipment(): void;
   colonizePlanet(typeId: PlanetTypeId): void;
   switchPlanet(planetId: string): void;
   expandSolarSystem(): void;
@@ -190,6 +191,15 @@ export const useGameStore = create<GameStore>((set, get) => ({
       const planet = s.planets[s.activePlanetId];
       const costMult = s.sectorConquest?.unlockedPerks?.fast_research ? 0.8 : 1.0;
       const updated = unlockTechCore(planet, nodeId, costMult);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyLabEquipment() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = buyLabEquipmentCore(planet);
       if (!updated) return s;
       return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
     });

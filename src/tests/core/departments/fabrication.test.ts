@@ -74,7 +74,7 @@ describe('tickFabrication with fabrication_speed_1 tech', () => {
       ...createInitialPlanet('t', 'T'),
       inventory: { iron_ingot: 5 },
       fabrication: { activeRecipeId: 'fab_iron_gear', progressTicks: 0 },
-      tech: { researchPoints: 0, unlockedNodes: { fabrication_speed_1: true } },
+      tech: { researchPoints: 0, unlockedNodes: { fabrication_speed_1: true }, labEquipmentLevel: 0 },
     };
     // Tick 1: starts batch (consumes iron_ingot), progressTicks=1
     // Tick 2: progressTicks=2

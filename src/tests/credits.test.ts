@@ -32,7 +32,7 @@ describe('sellResource', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       inventory: { iron_gear: 1 },
-      tech: { researchPoints: 0, unlockedNodes: { gear_value_1: true } },
+      tech: { researchPoints: 0, unlockedNodes: { gear_value_1: true }, labEquipmentLevel: 0 },
     };
     const result = sellResource(p, 'iron_gear', 1);
     expect(result.credits).toBe(70); // 50 base + 20 bonus

@@ -27,7 +27,7 @@ describe('getPowerCapacity', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
-      tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true } },
+      tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true }, labEquipmentLevel: 0 },
     };
     expect(getPowerCapacity(p)).toBe(35);
   });
@@ -35,7 +35,7 @@ describe('getPowerCapacity', () => {
   it('returns 25 with solar_panel tech and no coal plant (10+15)', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
-      tech: { researchPoints: 0, unlockedNodes: { solar_panel: true } },
+      tech: { researchPoints: 0, unlockedNodes: { solar_panel: true }, labEquipmentLevel: 0 },
     };
     expect(getPowerCapacity(p)).toBe(25);
   });
@@ -44,7 +44,7 @@ describe('getPowerCapacity', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       power: { coalPlantPurchased: true, coalPlantTickCount: 0, nuclearReactorPurchased: false, fusionPlantPurchased: false, antimatterEnginePurchased: false },
-      tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true, solar_panel: true } },
+      tech: { researchPoints: 0, unlockedNodes: { coal_plant_upgrade: true, solar_panel: true }, labEquipmentLevel: 0 },
     };
     expect(getPowerCapacity(p)).toBe(50);
   });

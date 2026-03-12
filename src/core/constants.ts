@@ -73,6 +73,16 @@ export const COLONY_EXPANSION_BONUS = 5;
 /** Research point multiplier from research_lab tech */
 export const RESEARCH_LAB_MULTIPLIER = 1.5;
 
+// ── Lab Equipment (Research Speed) ────────────────────────────────
+/** Max lab equipment upgrade level */
+export const MAX_LAB_EQUIPMENT_LEVEL = 3;
+
+/** Credit cost per lab equipment level [lv1, lv2, lv3] */
+export const LAB_EQUIPMENT_COSTS = [200, 800, 2500] as const;
+
+/** RP generation bonus per lab equipment level (additive: +0.25/tick per level) */
+export const LAB_EQUIPMENT_RP_BONUS = 0.25;
+
 // ── Logistics ────────────────────────────────────────────────────
 /** Base storage per resource before warehouse upgrades */
 export const BASE_STORAGE_CAPACITY = 200;

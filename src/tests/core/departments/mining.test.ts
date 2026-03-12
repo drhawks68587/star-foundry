@@ -70,7 +70,7 @@ describe('clickMine with tech', () => {
   it('mines 2 ore with mining_yield_1 unlocked', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
-      tech: { researchPoints: 0, unlockedNodes: { mining_yield_1: true } },
+      tech: { researchPoints: 0, unlockedNodes: { mining_yield_1: true }, labEquipmentLevel: 0 },
     };
     const result = clickMine(p);
     expect(result.inventory.iron_ore).toBe(2);
@@ -82,7 +82,7 @@ describe('tickMining with coal_cadence_1 tech', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
-      tech: { researchPoints: 0, unlockedNodes: { coal_cadence_1: true } },
+      tech: { researchPoints: 0, unlockedNodes: { coal_cadence_1: true }, labEquipmentLevel: 0 },
     };
     let result = tickMining(p); // tick 1 — no coal yet (1 % 2 !== 0)
     expect(result.inventory.coal ?? 0).toBe(0);
@@ -107,7 +107,7 @@ describe('tickMining with copper_mining tech', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
-      tech: { researchPoints: 0, unlockedNodes: { copper_mining: true } },
+      tech: { researchPoints: 0, unlockedNodes: { copper_mining: true }, labEquipmentLevel: 0 },
     };
     // Tick 1..4: no copper yet (COPPER_MINE_CADENCE = 5)
     let result = p;
@@ -123,7 +123,7 @@ describe('tickMining with copper_mining tech', () => {
     const p: PlanetState = {
       ...createInitialPlanet('t', 'T'),
       mining: { workers: 2, maxWorkers: 2, tickCount: 0 },
-      tech: { researchPoints: 0, unlockedNodes: { copper_mining: true } },
+      tech: { researchPoints: 0, unlockedNodes: { copper_mining: true }, labEquipmentLevel: 0 },
     };
     let result = p;
     for (let i = 0; i < COPPER_MINE_CADENCE; i++) result = tickMining(result);
