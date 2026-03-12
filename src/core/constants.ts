@@ -44,7 +44,7 @@ export const POWER_FABRICATION_ACTIVE = 4;
 export const COAL_PLANT_COAL_CADENCE = 3;
 
 /** Research points earned per game tick */
-export const RP_PER_TICK = 1;
+export const RP_PER_TICK = 2;
 
 /** Iron gear sell price bonus from gear_value_1 tech node */
 export const GEAR_VALUE_BONUS = 20;
@@ -128,7 +128,7 @@ export const RAID_RESOURCE_LOSS = 20;
 
 // ── Exploration ──────────────────────────────────────────────────
 /** Credits cost to launch an expedition */
-export const EXPEDITION_COST = 50;
+export const EXPEDITION_COST = 30;
 
 /** Ticks until an expedition returns */
 export const EXPEDITION_DURATION_TICKS = 60;
@@ -140,7 +140,7 @@ export const EXPLORATION_RESOURCE_GRANT = 30;
 export const EXPLORATION_RP_GRANT = 25;
 
 /** Credits granted on a credits discovery */
-export const EXPLORATION_CREDITS_GRANT = 100;
+export const EXPLORATION_CREDITS_GRANT = 150;
 
 /** Max entries kept in the discovery history */
 export const MAX_DISCOVERY_HISTORY = 5;
