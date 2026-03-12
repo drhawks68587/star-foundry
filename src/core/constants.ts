@@ -18,3 +18,27 @@ export const MINER_ORE_PER_TICK = 1;
 
 /** Coal produced by miners every N ticks */
 export const MINER_COAL_EVERY_N_TICKS = 3;
+
+/** Credits cost to purchase the coal plant */
+export const COAL_PLANT_COST = 150;
+
+/** Power capacity from the always-on manual generator (MW) */
+export const MANUAL_GENERATOR_POWER = 10;
+
+/** Additional power capacity from the coal plant (MW) */
+export const COAL_PLANT_POWER = 15;
+
+/** Extra MW from coal_plant_upgrade tech node */
+export const COAL_PLANT_UPGRADE_BONUS = 10;
+
+/** Power demand per passive miner worker (MW) */
+export const POWER_PER_MINER = 2;
+
+/** Power demand when smelting is active (MW) */
+export const POWER_SMELTING_ACTIVE = 4;
+
+/** Power demand when fabrication is active (MW) */
+export const POWER_FABRICATION_ACTIVE = 4;
+
+/** Ticks between coal plant consuming 1 coal */
+export const COAL_PLANT_COAL_CADENCE = 3;

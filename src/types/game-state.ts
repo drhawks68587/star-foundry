@@ -26,6 +26,13 @@ export interface FabricationState {
   progressTicks: number;
 }
 
+export interface PowerState {
+  /** Whether the coal plant has been purchased (150C) */
+  coalPlantPurchased: boolean;
+  /** Internal tick counter for coal consumption cadence */
+  coalPlantTickCount: number;
+}
+
 // ── Planet ──────────────────────────────────────────────────────
 export interface PlanetState {
   id: string;
@@ -36,6 +43,7 @@ export interface PlanetState {
   mining: MiningState;
   smelting: SmeltingState;
   fabrication: FabricationState;
+  power: PowerState;
   tickCount: number;
   lastSavedAt: number; // Date.now() ms
 }

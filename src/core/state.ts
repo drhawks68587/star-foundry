@@ -9,6 +9,7 @@ export function createInitialPlanet(id: string, name: string): PlanetState {
     mining: { workers: 0, maxWorkers: 1, tickCount: 0 },
     smelting: { activeRecipeId: null, progressTicks: 0 },
     fabrication: { activeRecipeId: null, progressTicks: 0 },
+    power: { coalPlantPurchased: false, coalPlantTickCount: 0 },
     tickCount: 0,
     lastSavedAt: Date.now(),
   };
