@@ -10,6 +10,7 @@ export function createInitialPlanet(id: string, name: string): PlanetState {
     smelting: { activeRecipeId: null, progressTicks: 0 },
     fabrication: { activeRecipeId: null, progressTicks: 0 },
     power: { coalPlantPurchased: false, coalPlantTickCount: 0 },
+    tech: { researchPoints: 0, unlockedNodes: {} },
     tickCount: 0,
     lastSavedAt: Date.now(),
   };

@@ -33,10 +33,20 @@ export interface PowerState {
   coalPlantTickCount: number;
 }
 
-// ── Tech (temporary stub — will be replaced in Task 7 with full TechState) ──
+// ── Tech ────────────────────────────────────────────────────────
+export type TechNodeId =
+  | 'mining_yield_1'
+  | 'coal_cadence_1'
+  | 'miner_slot_2'
+  | 'fabrication_speed_1'
+  | 'gear_value_1'
+  | 'coal_plant_upgrade';
+
 export interface TechState {
+  /** Accumulated research points */
   researchPoints: number;
-  unlockedNodes: Record<string, boolean>;
+  /** Nodes purchased with RP */
+  unlockedNodes: Partial<Record<TechNodeId, boolean>>;
 }
 
 // ── Planet ──────────────────────────────────────────────────────
@@ -50,8 +60,7 @@ export interface PlanetState {
   smelting: SmeltingState;
   fabrication: FabricationState;
   power: PowerState;
-  /** Optional until Task 7 adds full tech system */
-  tech?: TechState;
+  tech: TechState;
   tickCount: number;
   lastSavedAt: number; // Date.now() ms
 }
