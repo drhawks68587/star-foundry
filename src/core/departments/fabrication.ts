@@ -36,8 +36,10 @@ export function tickFabrication(planet: PlanetState, isPowered = true): PlanetSt
   }
 
   const next = progressTicks + 1;
-  const effectiveDuration =
-    recipe.durationTicks - (planet.tech.unlockedNodes.fabrication_speed_1 ? 1 : 0);
+  const effectiveDuration = Math.max(
+    1,
+    recipe.durationTicks - (planet.tech.unlockedNodes.fabrication_speed_1 ? 1 : 0)
+  );
 
   // Batch complete — deliver output
   if (next >= effectiveDuration) {
