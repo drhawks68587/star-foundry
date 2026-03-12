@@ -1,0 +1,89 @@
+import { create } from 'zustand';
+import type { GameState, ActivePanel } from '@/types/game-state';
+import type { PlanetState } from '@/types/game-state';
+import { createInitialState } from '@/core/state';
+import { tick, calculateOfflineProgress } from '@/core/engine/tick';
+import { clickMine, buyMiner } from '@/core/departments/mining';
+import { setSmeltingRecipe } from '@/core/departments/smelting';
+import { setFabricationRecipe } from '@/core/departments/fabrication';
+import { sellResource } from '@/core/departments/credits';
+import { saveToLocalStorage, loadFromLocalStorage } from '@/core/save/save';
+
+type GameStore = GameState & {
+  tickOnce(): void;
+  load(): void;
+  save(): void;
+  setActivePanel(panel: ActivePanel): void;
+  clickMine(): void;
+  buyMiner(): void;
+  setSmeltingRecipe(recipeId: string | null): void;
+  setFabricationRecipe(recipeId: string | null): void;
+  sellResource(resourceId: string, amount: number): void;
+};
+
+function withPlanet(
+  state: GameStore,
+  fn: (planet: PlanetState) => PlanetState
+): Partial<GameStore> {
+  const planet = state.planets[state.activePlanetId];
+  const updated = fn(planet);
+  return { planets: { ...state.planets, [state.activePlanetId]: updated } };
+}
+
+export const useGameStore = create<GameStore>((set, get) => ({
+  ...createInitialState(),
+
+  tickOnce() {
+    set((s) => tick(s as GameState) as GameStore);
+  },
+
+  load() {
+    const saved = loadFromLocalStorage();
+    if (saved) {
+      const planet = saved.planets[saved.activePlanetId];
+      const withOffline = calculateOfflineProgress(saved, planet?.lastSavedAt ?? Date.now());
+      set({ ...(withOffline as GameStore), ui: { ...withOffline.ui, loaded: true } });
+    } else {
+      set((s) => ({ ...s, ui: { ...s.ui, loaded: true } }));
+    }
+  },
+
+  save() {
+    const s = get();
+    const planet = s.planets[s.activePlanetId];
+    const toSave: GameState = {
+      ...s,
+      planets: { ...s.planets, [s.activePlanetId]: { ...planet, lastSavedAt: Date.now() } },
+    };
+    saveToLocalStorage(toSave);
+  },
+
+  setActivePanel(panel: ActivePanel) {
+    set((s) => ({ ...s, ui: { ...s.ui, activePanel: panel } }));
+  },
+
+  clickMine() {
+    set((s) => ({ ...s, ...withPlanet(s, (p) => clickMine(p)) }));
+  },
+
+  buyMiner() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = buyMiner(planet);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  setSmeltingRecipe(recipeId: string | null) {
+    set((s) => ({ ...s, ...withPlanet(s, (p) => setSmeltingRecipe(p, recipeId)) }));
+  },
+
+  setFabricationRecipe(recipeId: string | null) {
+    set((s) => ({ ...s, ...withPlanet(s, (p) => setFabricationRecipe(p, recipeId)) }));
+  },
+
+  sellResource(resourceId: string, amount: number) {
+    set((s) => ({ ...s, ...withPlanet(s, (p) => sellResource(p, resourceId, amount)) }));
+  },
+}));

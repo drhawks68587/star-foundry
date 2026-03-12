@@ -1,0 +1,27 @@
+import { useEffect, useRef } from 'react';
+import { useGameStore } from './game-store';
+import { TICK_MS, AUTO_SAVE_MS } from '@/core/constants';
+
+/** Starts the game loop: load → tick every 1s → auto-save every 30s */
+export function useGameLoop() {
+  const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const saveRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const initRef = useRef(false);
+
+  useEffect(() => {
+    if (initRef.current) return; // React Strict Mode guard
+    initRef.current = true;
+
+    useGameStore.getState().load();
+
+    tickRef.current = setInterval(() => useGameStore.getState().tickOnce(), TICK_MS);
+    saveRef.current = setInterval(() => useGameStore.getState().save(), AUTO_SAVE_MS);
+
+    return () => {
+      initRef.current = false;
+      useGameStore.getState().save();
+      if (tickRef.current) clearInterval(tickRef.current);
+      if (saveRef.current) clearInterval(saveRef.current);
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+}
