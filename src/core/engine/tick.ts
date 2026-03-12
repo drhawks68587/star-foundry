@@ -4,6 +4,7 @@ import { tickMining } from '@/core/departments/mining';
 import { tickSmelting } from '@/core/departments/smelting';
 import { tickFabrication } from '@/core/departments/fabrication';
 import { tickCoalPlant, canPowerSmelting, canPowerFabrication } from '@/core/departments/power';
+import { tickResearchPoints } from '@/core/departments/research';
 
 function tickPlanet(planet: PlanetState): PlanetState {
   let p = planet;
@@ -14,6 +15,7 @@ function tickPlanet(planet: PlanetState): PlanetState {
   const poweredFabrication = canPowerFabrication(p);
   p = tickSmelting(p, poweredSmelting);
   p = tickFabrication(p, poweredFabrication);
+  p = tickResearchPoints(p);
   return { ...p, tickCount: p.tickCount + 1 };
 }
 
