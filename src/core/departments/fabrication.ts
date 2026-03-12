@@ -36,9 +36,11 @@ export function tickFabrication(planet: PlanetState, isPowered = true, speedMult
   }
 
   const next = progressTicks + 1;
-  // Apply tech speed bonus then conveyor multiplier
+  // Apply tech speed bonuses then conveyor multiplier
   const baseDuration = recipe.durationTicks - (planet.tech.unlockedNodes.fabrication_speed_1 ? 1 : 0);
-  const effectiveDuration = Math.max(1, Math.ceil(baseDuration * speedMultiplier));
+  const autoMult = planet.tech.unlockedNodes.fabrication_auto ? (1 - 0.3) : 1.0;
+  const stellarMult = planet.tech.unlockedNodes.stellar_forge ? 0.5 : 1.0;
+  const effectiveDuration = Math.max(1, Math.ceil(baseDuration * speedMultiplier * autoMult * stellarMult));
 
   // Batch complete — deliver output
   if (next >= effectiveDuration) {

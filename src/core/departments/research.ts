@@ -1,12 +1,13 @@
 import type { PlanetState, TechNodeId } from '@/types/game-state';
 import { TECH_BY_ID } from '@/data/tech-tree';
-import { RP_PER_TICK, COLONY_EXPANSION_BONUS, RESEARCH_LAB_MULTIPLIER } from '@/core/constants';
+import { RP_PER_TICK, COLONY_EXPANSION_BONUS, RESEARCH_LAB_MULTIPLIER, RESEARCH_SATELLITE_RP_MULT } from '@/core/constants';
 
 /** Add RP_PER_TICK research points to the planet each tick.
- *  When research_lab is unlocked, RP gain is multiplied by RESEARCH_LAB_MULTIPLIER (1.5x). */
-export function tickResearchPoints(planet: PlanetState): PlanetState {
+ *  research_lab: 1.5x; research_satellite: 2x (stacks multiplicatively). */
+export function tickResearchPoints(planet: PlanetState, influenceBoost = 1.0): PlanetState {
   const labMultiplier = planet.tech.unlockedNodes.research_lab ? RESEARCH_LAB_MULTIPLIER : 1.0;
-  const rpGain = RP_PER_TICK * labMultiplier;
+  const satelliteMultiplier = planet.tech.unlockedNodes.research_satellite ? RESEARCH_SATELLITE_RP_MULT : 1.0;
+  const rpGain = RP_PER_TICK * labMultiplier * satelliteMultiplier * influenceBoost;
   return {
     ...planet,
     tech: { ...planet.tech, researchPoints: planet.tech.researchPoints + rpGain },

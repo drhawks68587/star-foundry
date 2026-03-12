@@ -10,12 +10,16 @@ import {
   MAX_TURRET_LEVEL,
   MAX_WALL_LEVEL,
   RAID_RESOURCE_LOSS,
+  AUTO_DEFENSE_RATING_BONUS,
+  HOSTILE_PLANET_RAID_INTERVAL,
 } from '@/core/constants';
 
 export function getDefenseRating(planet: PlanetState): number {
+  const autoBonus = planet.tech.unlockedNodes.auto_defense ? AUTO_DEFENSE_RATING_BONUS : 0;
   return (
     planet.defense.turretLevel * TURRET_DEFENSE_PER_LEVEL +
-    planet.defense.wallLevel * WALL_DEFENSE_PER_LEVEL
+    planet.defense.wallLevel * WALL_DEFENSE_PER_LEVEL +
+    autoBonus
   );
 }
 
@@ -24,12 +28,13 @@ export function getRaidStrength(planet: PlanetState): number {
 }
 
 /** Tick the defense system. Raids only occur in 'standard' mode. */
-export function tickDefense(planet: PlanetState, mode: GameMode): PlanetState {
+export function tickDefense(planet: PlanetState, mode: GameMode, hostileMode = false): PlanetState {
   if (mode !== 'standard') return planet;
 
+  const raidInterval = hostileMode ? HOSTILE_PLANET_RAID_INTERVAL : RAID_INTERVAL_TICKS;
   const nextTick = planet.defense.raidTickCount + 1;
 
-  if (nextTick < RAID_INTERVAL_TICKS) {
+  if (nextTick < raidInterval) {
     return { ...planet, defense: { ...planet.defense, raidTickCount: nextTick } };
   }
 

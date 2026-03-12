@@ -9,6 +9,9 @@ import {
   ASSEMBLY_POWER_COST,
   COAL_PLANT_COAL_CADENCE,
   SOLAR_PANEL_MW,
+  NUCLEAR_REACTOR_MW,
+  FUSION_PLANT_MW,
+  ANTIMATTER_ENGINE_MW,
 } from '@/core/constants';
 
 /** Total power generation capacity for this planet (MW). */
@@ -22,6 +25,15 @@ export function getPowerCapacity(planet: PlanetState, capacityMultiplier = 1.0):
   }
   if (planet.tech?.unlockedNodes?.solar_panel) {
     capacity += SOLAR_PANEL_MW;
+  }
+  if (planet.power.nuclearReactorPurchased) {
+    capacity += NUCLEAR_REACTOR_MW;
+  }
+  if (planet.power.fusionPlantPurchased) {
+    capacity += FUSION_PLANT_MW;
+  }
+  if (planet.power.antimatterEnginePurchased) {
+    capacity += ANTIMATTER_ENGINE_MW;
   }
   return capacity * capacityMultiplier;
 }
