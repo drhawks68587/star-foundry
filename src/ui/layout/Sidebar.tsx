@@ -1,0 +1,43 @@
+import React from 'react';
+import { useGameStore } from '@/store/game-store';
+import type { ActivePanel } from '@/types/game-state';
+
+const NAV = [
+  { id: 'mining' as ActivePanel, label: 'Mining', icon: '⛏', activeClass: 'text-blue-400 bg-blue-950 border-blue-500' },
+  { id: 'smelting' as ActivePanel, label: 'Smelting', icon: '🔥', activeClass: 'text-orange-400 bg-orange-950 border-orange-500' },
+  { id: 'fabrication' as ActivePanel, label: 'Fabrication', icon: '⚙', activeClass: 'text-slate-200 bg-slate-700 border-slate-500' },
+];
+
+export function Sidebar() {
+  const activePanel = useGameStore((s) => s.ui.activePanel);
+  const setActivePanel = useGameStore((s) => s.setActivePanel);
+
+  return (
+    <aside className="w-52 flex-shrink-0 bg-slate-800 border-r border-slate-700 flex flex-col">
+      <div className="px-4 py-5 border-b border-slate-700">
+        <div className="text-lg font-bold text-slate-100 tracking-tight">⭐ Star Foundry</div>
+        <div className="text-xs text-slate-500 font-mono mt-0.5">Kepler Prime</div>
+      </div>
+      <nav className="flex-1 px-2 py-3 space-y-1">
+        {NAV.map((item) => {
+          const isActive = activePanel === item.id;
+          return (
+            <button
+              key={item.id}
+              onClick={() => setActivePanel(item.id)}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded text-sm font-medium border transition-colors duration-150 ${
+                isActive ? item.activeClass : 'text-slate-400 border-transparent hover:bg-slate-700 hover:text-slate-200'
+              }`}
+            >
+              <span>{item.icon}</span>
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
+      <div className="px-4 py-3 border-t border-slate-700">
+        <div className="text-xs text-slate-600 font-mono">v0.1.0-alpha</div>
+      </div>
+    </aside>
+  );
+}

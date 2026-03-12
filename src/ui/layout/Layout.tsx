@@ -1,0 +1,30 @@
+import React from 'react';
+import { Sidebar } from './Sidebar';
+import { useGameStore } from '@/store/game-store';
+import { BigNumberDisplay } from '@/ui/shared/BigNumberDisplay';
+import { MiningPanel } from '@/ui/panels/MiningPanel';
+import { SmeltingPanel } from '@/ui/panels/SmeltingPanel';
+import { FabricationPanel } from '@/ui/panels/FabricationPanel';
+
+export function Layout() {
+  const activePanel = useGameStore((s) => s.ui.activePanel);
+  const credits = useGameStore((s) => s.planets[s.activePlanetId]?.credits ?? 0);
+
+  return (
+    <div className="flex h-screen bg-[#0B0F19] text-slate-300">
+      <Sidebar />
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <header className="h-12 bg-slate-800 border-b border-slate-700 flex items-center px-6 flex-shrink-0">
+          <span className="text-sm text-slate-400">Credits:</span>
+          <BigNumberDisplay value={credits} className="ml-2 text-base" />
+          <span className="ml-1 text-sm text-slate-500">C</span>
+        </header>
+        <main className="flex-1 overflow-y-auto p-6">
+          {activePanel === 'mining' && <MiningPanel />}
+          {activePanel === 'smelting' && <SmeltingPanel />}
+          {activePanel === 'fabrication' && <FabricationPanel />}
+        </main>
+      </div>
+    </div>
+  );
+}
