@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId, GameMode, SectorPerkId } from '@/types/game-state';
+import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId, GameMode, SectorPerkId, GalacticPerkId, InfluencePerkId, ChallengeModifierId } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
 import { PLANET_TYPES_BY_ID } from '@/data/planets';
 import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
@@ -11,11 +11,16 @@ import { setFabricationRecipe } from '@/core/departments/fabrication';
 import { setAssemblyRecipe as setAssemblyRecipeCore } from '@/core/departments/assembly';
 import { sellResource } from '@/core/departments/credits';
 import { unlockTech as unlockTechCore } from '@/core/departments/research';
-import { saveToLocalStorage, loadFromLocalStorage } from '@/core/save/save';
+import { saveToLocalStorage, loadFromLocalStorage, exportSave, importSave, hardReset } from '@/core/save/save';
 import { canExpand, performExpansion, buyEpSkill as buyEpSkillCore, canSectorConquest, performSectorConquest as performSectorConquestCore, buySectorPerk as buySectorPerkCore } from '@/core/departments/prestige';
 import { buyWarehouseUpgrade as buyWarehouseUpgradeCore, buyConveyorUpgrade as buyConveyorUpgradeCore } from '@/core/departments/logistics';
 import { buyTurretUpgrade as buyTurretUpgradeCore, buyWallUpgrade as buyWallUpgradeCore } from '@/core/departments/defense';
 import { startExpedition as startExpeditionCore } from '@/core/departments/exploration';
+import { canGalacticExpand, performGalacticExpansion as performGalacticExpansionCore, buyGalacticPerk as buyGalacticPerkCore } from '@/core/departments/galactic';
+import { buyInfluencePerk as buyInfluencePerkCore } from '@/core/departments/achievements';
+import { startChallenge as startChallengeCore } from '@/core/departments/challenge';
+import { advanceTutorial as advanceTutorialCore, dismissTutorial as dismissTutorialCore } from '@/core/departments/tutorial';
+import { NUCLEAR_REACTOR_COST, FUSION_PLANT_COST, ANTIMATTER_ENGINE_COST, QUICK_START_BONUS } from '@/core/constants';
 
 type GameStore = GameState & {
   tickOnce(): void;
@@ -43,6 +48,18 @@ type GameStore = GameState & {
   startExpedition(): void;
   performSectorConquest(): void;
   buySectorPerk(perkId: SectorPerkId): void;
+  performGalacticExpansion(): void;
+  buyGalacticPerk(perkId: GalacticPerkId): void;
+  buyInfluencePerk(perkId: InfluencePerkId): void;
+  startChallenge(id: ChallengeModifierId): void;
+  advanceTutorial(): void;
+  dismissTutorial(): void;
+  buyNuclearReactor(): void;
+  buyFusionPlant(): void;
+  buyAntimatterEngine(): void;
+  exportSave(): string;
+  importSave(json: string): boolean;
+  hardReset(): void;
 };
 
 function withPlanet(
@@ -279,5 +296,95 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (!updated) return s;
       return { ...s, sectorConquest: updated };
     });
+  },
+
+  performGalacticExpansion() {
+    set((s) => {
+      if (!canGalacticExpand(s as GameState)) return s;
+      return performGalacticExpansionCore(s as GameState) as GameStore;
+    });
+  },
+
+  buyGalacticPerk(perkId: GalacticPerkId) {
+    set((s) => {
+      const updated = buyGalacticPerkCore(s.galacticExpansion, perkId);
+      if (!updated) return s;
+      return { ...s, galacticExpansion: updated };
+    });
+  },
+
+  buyInfluencePerk(perkId: InfluencePerkId) {
+    set((s) => {
+      const updated = buyInfluencePerkCore(s.achievements, perkId);
+      if (!updated) return s;
+      return { ...s, achievements: updated };
+    });
+  },
+
+  startChallenge(id: ChallengeModifierId) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = startChallengeCore(s.challenge, id, planet.tickCount);
+      if (!updated) return s;
+      return { ...s, challenge: updated };
+    });
+  },
+
+  advanceTutorial() {
+    set((s) => ({ ...s, tutorial: advanceTutorialCore(s.tutorial) }));
+  },
+
+  dismissTutorial() {
+    set((s) => ({ ...s, tutorial: dismissTutorialCore(s.tutorial) }));
+  },
+
+  buyNuclearReactor() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      if (!planet.tech.unlockedNodes.nuclear_reactor) return s;
+      if (planet.power.nuclearReactorPurchased) return s;
+      if (planet.credits < NUCLEAR_REACTOR_COST) return s;
+      const updated = { ...planet, credits: planet.credits - NUCLEAR_REACTOR_COST, power: { ...planet.power, nuclearReactorPurchased: true } };
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyFusionPlant() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      if (!planet.tech.unlockedNodes.dyson_sphere) return s;
+      if (planet.power.fusionPlantPurchased) return s;
+      if (planet.credits < FUSION_PLANT_COST) return s;
+      const updated = { ...planet, credits: planet.credits - FUSION_PLANT_COST, power: { ...planet.power, fusionPlantPurchased: true } };
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  buyAntimatterEngine() {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      if (!planet.tech.unlockedNodes.endgame_ascension) return s;
+      if (planet.power.antimatterEnginePurchased) return s;
+      if (planet.credits < ANTIMATTER_ENGINE_COST) return s;
+      const updated = { ...planet, credits: planet.credits - ANTIMATTER_ENGINE_COST, power: { ...planet.power, antimatterEnginePurchased: true } };
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
+  },
+
+  exportSave(): string {
+    return exportSave(get() as GameState);
+  },
+
+  importSave(json: string): boolean {
+    const loaded = importSave(json);
+    if (!loaded) return false;
+    set({ ...(loaded as GameStore), ui: { ...loaded.ui, loaded: true, offlineGains: null } });
+    return true;
+  },
+
+  hardReset() {
+    hardReset();
+    const fresh = createInitialState();
+    set({ ...(fresh as GameStore), ui: { ...fresh.ui, loaded: true } });
   },
 }));

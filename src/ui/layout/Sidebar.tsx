@@ -16,6 +16,9 @@ const NAV = [
   { id: 'defense' as ActivePanel, label: 'Defense', icon: '🛡', activeClass: 'text-red-400 bg-red-950 border-red-500' },
   { id: 'exploration' as ActivePanel, label: 'Exploration', icon: '🔭', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
   { id: 'prestige' as ActivePanel, label: 'Prestige', icon: '🌟', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
+  { id: 'achievements' as ActivePanel, label: 'Achievements', icon: '🏆', activeClass: 'text-amber-400 bg-amber-950 border-amber-500' },
+  { id: 'galaxy' as ActivePanel, label: 'Galaxy', icon: '🌌', activeClass: 'text-indigo-400 bg-indigo-950 border-indigo-500' },
+  { id: 'challenge' as ActivePanel, label: 'Challenges', icon: '⚔️', activeClass: 'text-red-400 bg-red-950 border-red-500' },
   { id: 'settings' as ActivePanel, label: 'Settings', icon: '⚙', activeClass: 'text-slate-400 bg-slate-700 border-slate-500' },
 ];
 
@@ -48,7 +51,7 @@ export function Sidebar() {
         })}
       </nav>
       <div className="px-4 py-3 border-t border-slate-700">
-        <div className="text-xs text-slate-600 font-mono">v0.2.0-beta</div>
+        <div className="text-xs text-slate-600 font-mono">v1.0.0</div>
       </div>
     </aside>
   );

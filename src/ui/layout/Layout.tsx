@@ -17,6 +17,10 @@ import { SettingsPanel } from '@/ui/panels/SettingsPanel';
 import { LogisticsPanel } from '@/ui/panels/LogisticsPanel';
 import { DefensePanel } from '@/ui/panels/DefensePanel';
 import { ExplorationPanel } from '@/ui/panels/ExplorationPanel';
+import { AchievementPanel } from '@/ui/panels/AchievementPanel';
+import { GalaxyPanel } from '@/ui/panels/GalaxyPanel';
+import { ChallengePanel } from '@/ui/panels/ChallengePanel';
+import { TutorialOverlay } from '@/ui/shared/TutorialOverlay';
 
 export function Layout() {
   const activePanel = useGameStore((s) => s.ui.activePanel);
@@ -45,10 +49,14 @@ export function Layout() {
           {activePanel === 'logistics' && <LogisticsPanel />}
           {activePanel === 'defense' && <DefensePanel />}
           {activePanel === 'exploration' && <ExplorationPanel />}
+          {activePanel === 'achievements' && <AchievementPanel />}
+          {activePanel === 'galaxy' && <GalaxyPanel />}
+          {activePanel === 'challenge' && <ChallengePanel />}
           {activePanel === 'settings' && <SettingsPanel />}
         </main>
       </div>
     <OfflineModal />
+    <TutorialOverlay />
     </div>
   );
 }
