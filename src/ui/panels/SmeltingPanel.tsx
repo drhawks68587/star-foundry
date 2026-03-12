@@ -8,8 +8,8 @@ import { SMELTING_RECIPES } from '@/data/departments';
 import { RESOURCES } from '@/data/resources';
 
 export function SmeltingPanel() {
-  const activeRecipeId = useGameStore((s) => s.planets[s.activePlanetId].activeRecipeId);
-  const progressTicks = useGameStore((s) => s.planets[s.activePlanetId].progressTicks);
+  const activeRecipeId = useGameStore((s) => s.planets[s.activePlanetId].smelting.activeRecipeId);
+  const progressTicks = useGameStore((s) => s.planets[s.activePlanetId].smelting.progressTicks);
   const inventory = useGameStore((s) => s.planets[s.activePlanetId].inventory);
   const setRecipe = useGameStore((s) => s.setSmeltingRecipe);
   const sell = useGameStore((s) => s.sellResource);

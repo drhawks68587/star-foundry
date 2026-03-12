@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { setFabricationRecipe, tickFabrication } from '@/core/departments/fabrication';
 import { createInitialPlanet } from '@/core/state';
 import { FABRICATION_RECIPES } from '@/data/departments';
+import type { PlanetState } from '@/types/game-state';
 
 const RECIPE = FABRICATION_RECIPES[0]; // fab_iron_gear: iron_ingot ×1 → iron_gear, 5 ticks
 
@@ -44,7 +45,7 @@ describe('tickFabrication', () => {
   });
 
   it('produces iron_gear after 5 ticks', () => {
-    let p = {
+    let p: PlanetState = {
       ...createInitialPlanet('p1', 'Test'),
       inventory: { iron_ingot: 3 },
       fabrication: { activeRecipeId: RECIPE.id, progressTicks: 0 },
@@ -55,7 +56,7 @@ describe('tickFabrication', () => {
   });
 
   it('auto-starts next batch if inputs remain after completion', () => {
-    let p = {
+    let p: PlanetState = {
       ...createInitialPlanet('p1', 'Test'),
       inventory: { iron_ingot: 10 },
       fabrication: { activeRecipeId: RECIPE.id, progressTicks: 0 },

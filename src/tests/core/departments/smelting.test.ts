@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { setSmeltingRecipe, tickSmelting } from '@/core/departments/smelting';
 import { createInitialPlanet } from '@/core/state';
 import { SMELTING_RECIPES } from '@/data/departments';
+import type { PlanetState } from '@/types/game-state';
 
 const RECIPE = SMELTING_RECIPES[0]; // smelt_iron_ingot: 2 iron_ore + 1 coal → 1 iron_ingot, 3 ticks
 
@@ -45,7 +46,7 @@ describe('tickSmelting', () => {
   });
 
   it('outputs product and resets after durationTicks', () => {
-    let p = {
+    let p: PlanetState = {
       ...createInitialPlanet('p1', 'Test'),
       inventory: { iron_ore: 10, coal: 5 },
       smelting: { activeRecipeId: RECIPE.id, progressTicks: 0 },
@@ -56,7 +57,7 @@ describe('tickSmelting', () => {
   });
 
   it('auto-starts next batch if inputs remain after completion', () => {
-    let p = {
+    let p: PlanetState = {
       ...createInitialPlanet('p1', 'Test'),
       inventory: { iron_ore: 20, coal: 10 },
       smelting: { activeRecipeId: RECIPE.id, progressTicks: 0 },
