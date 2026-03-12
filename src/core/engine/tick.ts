@@ -9,8 +9,11 @@ function tickPlanet(planet: PlanetState): PlanetState {
   let p = planet;
   p = tickMining(p);
   p = tickCoalPlant(p);
-  p = tickSmelting(p, canPowerSmelting(p));
-  p = tickFabrication(p, canPowerFabrication(p));
+  // Snapshot power availability before any production tick mutates p
+  const poweredSmelting = canPowerSmelting(p);
+  const poweredFabrication = canPowerFabrication(p);
+  p = tickSmelting(p, poweredSmelting);
+  p = tickFabrication(p, poweredFabrication);
   return { ...p, tickCount: p.tickCount + 1 };
 }
 
