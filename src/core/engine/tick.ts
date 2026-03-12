@@ -30,9 +30,14 @@ export function tick(state: GameState): GameState {
   const planet = state.planets[state.activePlanetId];
   if (!planet) return state;
   const multipliers = computePrestigeMultipliers(state.prestige);
+  let ticked = tickPlanet(planet, multipliers);
+  // Sandbox: bonus credits per tick for testing
+  if (state.settings?.mode === 'sandbox') {
+    ticked = { ...ticked, credits: ticked.credits + 100 };
+  }
   return {
     ...state,
-    planets: { ...state.planets, [state.activePlanetId]: tickPlanet(planet, multipliers) },
+    planets: { ...state.planets, [state.activePlanetId]: ticked },
   };
 }
 

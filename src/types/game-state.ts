@@ -153,7 +153,7 @@ export interface PrestigeState {
 }
 
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research' | 'assembly' | 'colony' | 'planets' | 'prestige' | 'settings';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */
@@ -168,6 +168,13 @@ export interface UiState {
   offlineGains: OfflineGains | null;
 }
 
+// ── Game settings ────────────────────────────────────────────────
+export type GameMode = 'standard' | 'peaceful' | 'sandbox';
+
+export interface GameSettings {
+  mode: GameMode;
+}
+
 // ── Root game state ─────────────────────────────────────────────
 export interface GameState {
   activePlanetId: string;
@@ -175,6 +182,7 @@ export interface GameState {
   colonizedPlanetIds: string[];
   planets: Record<string, PlanetState>;
   prestige: PrestigeState;
+  settings: GameSettings;
   ui: UiState;
 }
 

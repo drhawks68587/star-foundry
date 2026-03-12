@@ -13,6 +13,7 @@ const NAV = [
   { id: 'research' as ActivePanel, label: 'Research', icon: '🔬', activeClass: 'text-purple-400 bg-purple-950 border-purple-600' },
   { id: 'planets' as ActivePanel, label: 'Planets', icon: '🪐', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
   { id: 'prestige' as ActivePanel, label: 'Prestige', icon: '🌟', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
+  { id: 'settings' as ActivePanel, label: 'Settings', icon: '⚙', activeClass: 'text-slate-400 bg-slate-700 border-slate-500' },
 ];
 
 export function Sidebar() {
@@ -44,7 +45,7 @@ export function Sidebar() {
         })}
       </nav>
       <div className="px-4 py-3 border-t border-slate-700">
-        <div className="text-xs text-slate-600 font-mono">v0.1.0-alpha</div>
+        <div className="text-xs text-slate-600 font-mono">v0.2.0-beta</div>
       </div>
     </aside>
   );

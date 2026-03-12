@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId } from '@/types/game-state';
+import type { GameState, ActivePanel, TechNodeId, PlanetTypeId, EpSkillId, GameMode } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
 import { PLANET_TYPES_BY_ID } from '@/data/planets';
 import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
@@ -32,6 +32,7 @@ type GameStore = GameState & {
   switchPlanet(planetId: string): void;
   expandSolarSystem(): void;
   buyEpSkill(skillId: EpSkillId): void;
+  setGameMode(mode: GameMode): void;
 };
 
 function withPlanet(
@@ -203,5 +204,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
       if (!updated) return s;
       return { ...s, prestige: updated };
     });
+  },
+
+  setGameMode(mode: GameMode) {
+    set((s) => ({ ...s, settings: { mode } }));
   },
 }));

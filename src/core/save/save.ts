@@ -37,7 +37,8 @@ export function deserialize(raw: string | null | undefined): GameState | null {
       unlockedSkills: {},
       allTimeBestCredits: 0,
     };
-    return { ...parsed, planets, colonizedPlanetIds, prestige } as GameState;
+    const settings = parsed.settings ?? { mode: 'standard' };
+    return { ...parsed, planets, colonizedPlanetIds, prestige, settings } as GameState;
   } catch {
     return null;
   }

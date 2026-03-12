@@ -37,6 +37,7 @@ export function createInitialState(): GameState {
       unlockedSkills: {},
       allTimeBestCredits: 0,
     },
+    settings: { mode: 'standard' },
     ui: { activePanel: 'mining', loaded: false, offlineGains: null },
   };
 }
