@@ -3,8 +3,10 @@ import { TICK_MS, OFFLINE_CAP_HOURS } from '@/core/constants';
 import { tickMining } from '@/core/departments/mining';
 import { tickSmelting } from '@/core/departments/smelting';
 import { tickFabrication } from '@/core/departments/fabrication';
-import { tickCoalPlant, canPowerSmelting, canPowerFabrication } from '@/core/departments/power';
+import { tickAssembly } from '@/core/departments/assembly';
+import { tickCoalPlant, canPowerSmelting, canPowerFabrication, canPowerAssembly } from '@/core/departments/power';
 import { tickResearchPoints } from '@/core/departments/research';
+import { tickColony } from '@/core/departments/colony';
 
 function tickPlanet(planet: PlanetState): PlanetState {
   let p = planet;
@@ -13,9 +15,12 @@ function tickPlanet(planet: PlanetState): PlanetState {
   // Snapshot power availability before any production tick mutates p
   const poweredSmelting = canPowerSmelting(p);
   const poweredFabrication = canPowerFabrication(p);
+  const poweredAssembly = canPowerAssembly(p);
   p = tickSmelting(p, poweredSmelting);
   p = tickFabrication(p, poweredFabrication);
+  p = tickAssembly(p, poweredAssembly);
   p = tickResearchPoints(p);
+  p = tickColony(p);
   return { ...p, tickCount: p.tickCount + 1 };
 }
 

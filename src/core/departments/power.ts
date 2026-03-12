@@ -6,6 +6,7 @@ import {
   POWER_PER_MINER,
   POWER_SMELTING_ACTIVE,
   POWER_FABRICATION_ACTIVE,
+  ASSEMBLY_POWER_COST,
   COAL_PLANT_COAL_CADENCE,
 } from '@/core/constants';
 
@@ -30,6 +31,7 @@ export function getPowerDemand(planet: PlanetState): number {
   let demand = planet.mining.workers * POWER_PER_MINER;
   if (planet.smelting.activeRecipeId !== null) demand += POWER_SMELTING_ACTIVE;
   if (planet.fabrication.activeRecipeId !== null) demand += POWER_FABRICATION_ACTIVE;
+  if (planet.assembly.activeRecipeId !== null) demand += ASSEMBLY_POWER_COST;
   return demand;
 }
 
@@ -48,6 +50,14 @@ export function canPowerFabrication(planet: PlanetState): boolean {
   const afterMining = powerAvailableAfterMining(planet);
   const smeltingUsed = planet.smelting.activeRecipeId !== null ? POWER_SMELTING_ACTIVE : 0;
   return afterMining - smeltingUsed >= POWER_FABRICATION_ACTIVE;
+}
+
+/** Whether there's enough capacity for assembly after mining + smelting + fabrication take their shares. */
+export function canPowerAssembly(planet: PlanetState): boolean {
+  const afterMining = powerAvailableAfterMining(planet);
+  const smeltingUsed = planet.smelting.activeRecipeId !== null ? POWER_SMELTING_ACTIVE : 0;
+  const fabricationUsed = planet.fabrication.activeRecipeId !== null ? POWER_FABRICATION_ACTIVE : 0;
+  return afterMining - smeltingUsed - fabricationUsed >= ASSEMBLY_POWER_COST;
 }
 
 /** Tick the coal plant: consume 1 coal every COAL_PLANT_COAL_CADENCE ticks. */

@@ -7,6 +7,7 @@ import { tick, calculateOfflineProgress } from '@/core/engine/tick';
 import { clickMine, buyMiner } from '@/core/departments/mining';
 import { setSmeltingRecipe } from '@/core/departments/smelting';
 import { setFabricationRecipe } from '@/core/departments/fabrication';
+import { setAssemblyRecipe as setAssemblyRecipeCore } from '@/core/departments/assembly';
 import { sellResource } from '@/core/departments/credits';
 import { unlockTech as unlockTechCore } from '@/core/departments/research';
 import { saveToLocalStorage, loadFromLocalStorage } from '@/core/save/save';
@@ -21,6 +22,7 @@ type GameStore = GameState & {
   buyCoalPlant(): void;
   setSmeltingRecipe(recipeId: string | null): void;
   setFabricationRecipe(recipeId: string | null): void;
+  setAssemblyRecipe(recipeId: string | null): void;
   sellResource(resourceId: string, amount: number): void;
   dismissOfflineModal(): void;
   unlockTech(nodeId: TechNodeId): void;
@@ -116,6 +118,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setFabricationRecipe(recipeId: string | null) {
     set((s) => ({ ...s, ...withPlanet(s, (p) => setFabricationRecipe(p, recipeId)) }));
+  },
+
+  setAssemblyRecipe(recipeId: string | null) {
+    set((s) => ({ ...s, ...withPlanet(s, (p) => setAssemblyRecipeCore(p, recipeId)) }));
   },
 
   sellResource(resourceId: string, amount: number) {
