@@ -5,6 +5,7 @@ import { BigNumberDisplay } from '@/ui/shared/BigNumberDisplay';
 import { MiningPanel } from '@/ui/panels/MiningPanel';
 import { SmeltingPanel } from '@/ui/panels/SmeltingPanel';
 import { FabricationPanel } from '@/ui/panels/FabricationPanel';
+import { InventoryPanel } from '@/ui/panels/InventoryPanel';
 
 export function Layout() {
   const activePanel = useGameStore((s) => s.ui.activePanel);
@@ -23,6 +24,7 @@ export function Layout() {
           {activePanel === 'mining' && <MiningPanel />}
           {activePanel === 'smelting' && <SmeltingPanel />}
           {activePanel === 'fabrication' && <FabricationPanel />}
+          {activePanel === 'inventory' && <InventoryPanel />}
         </main>
       </div>
     </div>

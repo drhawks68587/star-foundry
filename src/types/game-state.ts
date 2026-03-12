@@ -41,7 +41,7 @@ export interface PlanetState {
 }
 
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory';
 
 export interface UiState {
   activePanel: ActivePanel;
