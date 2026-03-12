@@ -66,7 +66,7 @@ export interface PlanetState {
 }
 
 // ── UI ──────────────────────────────────────────────────────────
-export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power';
+export type ActivePanel = 'mining' | 'smelting' | 'fabrication' | 'inventory' | 'power' | 'research';
 
 export interface OfflineGains {
   /** Ticks simulated during offline period */

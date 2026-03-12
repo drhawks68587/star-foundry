@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { GameState, ActivePanel } from '@/types/game-state';
+import type { GameState, ActivePanel, TechNodeId } from '@/types/game-state';
 import type { PlanetState } from '@/types/game-state';
 import { TICK_MS, OFFLINE_CAP_HOURS, COAL_PLANT_COST } from '@/core/constants';
 import { createInitialState } from '@/core/state';
@@ -8,6 +8,7 @@ import { clickMine, buyMiner } from '@/core/departments/mining';
 import { setSmeltingRecipe } from '@/core/departments/smelting';
 import { setFabricationRecipe } from '@/core/departments/fabrication';
 import { sellResource } from '@/core/departments/credits';
+import { unlockTech as unlockTechCore } from '@/core/departments/research';
 import { saveToLocalStorage, loadFromLocalStorage } from '@/core/save/save';
 
 type GameStore = GameState & {
@@ -22,6 +23,7 @@ type GameStore = GameState & {
   setFabricationRecipe(recipeId: string | null): void;
   sellResource(resourceId: string, amount: number): void;
   dismissOfflineModal(): void;
+  unlockTech(nodeId: TechNodeId): void;
 };
 
 function withPlanet(
@@ -122,5 +124,14 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   dismissOfflineModal() {
     set((s) => ({ ...s, ui: { ...s.ui, offlineGains: null } }));
+  },
+
+  unlockTech(nodeId: TechNodeId) {
+    set((s) => {
+      const planet = s.planets[s.activePlanetId];
+      const updated = unlockTechCore(planet, nodeId);
+      if (!updated) return s;
+      return { ...s, planets: { ...s.planets, [s.activePlanetId]: updated } };
+    });
   },
 }));
