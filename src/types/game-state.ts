@@ -33,6 +33,12 @@ export interface PowerState {
   coalPlantTickCount: number;
 }
 
+// ── Tech (temporary stub — will be replaced in Task 7 with full TechState) ──
+export interface TechState {
+  researchPoints: number;
+  unlockedNodes: Record<string, boolean>;
+}
+
 // ── Planet ──────────────────────────────────────────────────────
 export interface PlanetState {
   id: string;
@@ -44,6 +50,8 @@ export interface PlanetState {
   smelting: SmeltingState;
   fabrication: FabricationState;
   power: PowerState;
+  /** Optional until Task 7 adds full tech system */
+  tech?: TechState;
   tickCount: number;
   lastSavedAt: number; // Date.now() ms
 }

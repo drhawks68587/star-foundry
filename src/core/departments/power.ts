@@ -1,0 +1,65 @@
+import type { PlanetState } from '@/types/game-state';
+import {
+  MANUAL_GENERATOR_POWER,
+  COAL_PLANT_POWER,
+  COAL_PLANT_UPGRADE_BONUS,
+  POWER_PER_MINER,
+  POWER_SMELTING_ACTIVE,
+  POWER_FABRICATION_ACTIVE,
+  COAL_PLANT_COAL_CADENCE,
+} from '@/core/constants';
+
+/** Total power generation capacity for this planet (MW). */
+export function getPowerCapacity(planet: PlanetState): number {
+  let capacity = MANUAL_GENERATOR_POWER;
+  if (planet.power.coalPlantPurchased) {
+    capacity += COAL_PLANT_POWER;
+    if (planet.tech?.unlockedNodes?.coal_plant_upgrade) {
+      capacity += COAL_PLANT_UPGRADE_BONUS;
+    }
+  }
+  return capacity;
+}
+
+/** Total power demand from all active departments (MW). */
+export function getPowerDemand(planet: PlanetState): number {
+  let demand = planet.mining.workers * POWER_PER_MINER;
+  if (planet.smelting.activeRecipeId !== null) demand += POWER_SMELTING_ACTIVE;
+  if (planet.fabrication.activeRecipeId !== null) demand += POWER_FABRICATION_ACTIVE;
+  return demand;
+}
+
+/** Power available after mining gets first priority. */
+function powerAvailableAfterMining(planet: PlanetState): number {
+  return getPowerCapacity(planet) - planet.mining.workers * POWER_PER_MINER;
+}
+
+/** Whether there's enough capacity for smelting after mining takes its share. */
+export function canPowerSmelting(planet: PlanetState): boolean {
+  return powerAvailableAfterMining(planet) >= POWER_SMELTING_ACTIVE;
+}
+
+/** Whether there's enough capacity for fabrication after mining + smelting take their shares. */
+export function canPowerFabrication(planet: PlanetState): boolean {
+  const afterMining = powerAvailableAfterMining(planet);
+  const smeltingUsed = planet.smelting.activeRecipeId !== null ? POWER_SMELTING_ACTIVE : 0;
+  return afterMining - smeltingUsed >= POWER_FABRICATION_ACTIVE;
+}
+
+/** Tick the coal plant: consume 1 coal every COAL_PLANT_COAL_CADENCE ticks. */
+export function tickCoalPlant(planet: PlanetState): PlanetState {
+  if (!planet.power.coalPlantPurchased) return planet;
+
+  const nextCount = planet.power.coalPlantTickCount + 1;
+  if (nextCount < COAL_PLANT_COAL_CADENCE) {
+    return { ...planet, power: { ...planet.power, coalPlantTickCount: nextCount } };
+  }
+
+  // Cadence reached — consume coal (if available) and reset counter
+  const coal = planet.inventory.coal ?? 0;
+  return {
+    ...planet,
+    inventory: { ...planet.inventory, coal: Math.max(0, coal - 1) },
+    power: { ...planet.power, coalPlantTickCount: 0 },
+  };
+}
