@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest';
+import { clickMine, tickMining, buyMiner } from '@/core/departments/mining';
+import { createInitialPlanet } from '@/core/state';
+import { CLICK_MINE_AMOUNT, FIRST_MINER_COST, MINER_ORE_PER_TICK } from '@/core/constants';
+
+describe('clickMine', () => {
+  it('adds iron_ore on each click', () => {
+    const p = createInitialPlanet('p1', 'Test');
+    const after1 = clickMine(p);
+    expect(after1.inventory.iron_ore).toBe(CLICK_MINE_AMOUNT);
+    const after2 = clickMine(after1);
+    expect(after2.inventory.iron_ore).toBe(2 * CLICK_MINE_AMOUNT);
+  });
+});
+
+describe('tickMining', () => {
+  it('does nothing with no workers', () => {
+    const p = createInitialPlanet('p1', 'Test');
+    expect(tickMining(p)).toEqual(p);
+  });
+
+  it('produces iron_ore each tick with 1 worker', () => {
+    const p = { ...createInitialPlanet('p1', 'Test'), mining: { workers: 1, maxWorkers: 1, tickCount: 0 } };
+    const after = tickMining(p);
+    expect(after.inventory.iron_ore).toBe(MINER_ORE_PER_TICK);
+  });
+
+  it('produces coal on every 3rd mining tick', () => {
+    let p = { ...createInitialPlanet('p1', 'Test'), mining: { workers: 1, maxWorkers: 1, tickCount: 0 } };
+    p = tickMining(p); // tick 1
+    p = tickMining(p); // tick 2
+    expect(p.inventory.coal ?? 0).toBe(0);
+    p = tickMining(p); // tick 3
+    expect(p.inventory.coal).toBe(1);
+  });
+});
+
+describe('buyMiner', () => {
+  it('returns null if insufficient credits', () => {
+    const p = createInitialPlanet('p1', 'Test');
+    expect(buyMiner(p)).toBeNull();
+  });
+
+  it('deducts credits and increments workers', () => {
+    const p = { ...createInitialPlanet('p1', 'Test'), credits: FIRST_MINER_COST };
+    const after = buyMiner(p);
+    expect(after).not.toBeNull();
+    expect(after!.credits).toBe(0);
+    expect(after!.mining.workers).toBe(1);
+  });
+
+  it('returns null if all worker slots are filled', () => {
+    const p = {
+      ...createInitialPlanet('p1', 'Test'),
+      credits: FIRST_MINER_COST,
+      mining: { workers: 1, maxWorkers: 1, tickCount: 0 },
+    };
+    expect(buyMiner(p)).toBeNull();
+  });
+});
