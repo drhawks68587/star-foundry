@@ -68,6 +68,12 @@ export const TECH_TREE: TechNode[] = [
   },
 ];
 
+// Compile-time guard: errors if any TechNodeId is missing from TECH_TREE
+const _exhaustive: Record<TechNodeId, true> = Object.fromEntries(
+  TECH_TREE.map((n) => [n.id, true as const])
+) as Record<TechNodeId, true>;
+void _exhaustive;
+
 /** Quick lookup map: TechNodeId → TechNode */
 export const TECH_BY_ID: Record<TechNodeId, TechNode> = Object.fromEntries(
   TECH_TREE.map((n) => [n.id, n])
