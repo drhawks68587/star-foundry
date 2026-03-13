@@ -36,12 +36,15 @@ export function Layout() {
       <div className="relative z-10 flex h-full w-full">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
-        <header className="h-12 bg-slate-800 border-b border-slate-700 flex items-center px-6 flex-shrink-0">
-          <span className="text-sm text-slate-400">Credits:</span>
-          <BigNumberDisplay value={credits} className="ml-2 text-base" />
-          <span className="ml-1 text-sm text-slate-500">C</span>
+        <header className="h-12 bg-slate-800 border-b border-slate-700 flex items-center justify-center px-6 flex-shrink-0">
+          <div className="w-full max-w-4xl flex items-center">
+            <span className="text-sm text-slate-400">Credits:</span>
+            <BigNumberDisplay value={credits} className="ml-2 text-base" />
+            <span className="ml-1 text-sm text-slate-500">C</span>
+          </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-6">
+        <main className="flex-1 overflow-y-auto p-6 flex justify-center">
+          <div className="w-full max-w-4xl">
           {activePanel === 'mining' && <MiningPanel />}
           {activePanel === 'smelting' && <SmeltingPanel />}
           {activePanel === 'fabrication' && <FabricationPanel />}
@@ -60,6 +63,7 @@ export function Layout() {
           {activePanel === 'challenge' && <ChallengePanel />}
           {activePanel === 'settings' && <SettingsPanel />}
           {activePanel === 'dev' && <DevPanel />}
+          </div>
         </main>
       </div>
       </div>
