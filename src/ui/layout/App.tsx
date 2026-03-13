@@ -7,7 +7,7 @@ function LoadingScreen() {
   return (
     <div className="flex items-center justify-center h-screen bg-[#0B0F19] relative">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 pointer-events-none"
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-40 pointer-events-none"
         style={{ backgroundImage: "url('/assets/backgrounds/app_background.png')" }}
       />
       <div className="text-center relative z-10">
