@@ -28,7 +28,12 @@ export function Layout() {
   const credits = useGameStore((s) => s.planets[s.activePlanetId]?.credits ?? 0);
 
   return (
-    <div className="flex h-screen bg-[#0B0F19] text-slate-300">
+    <div className="flex h-screen bg-[#0B0F19] text-slate-300 relative">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20 pointer-events-none"
+        style={{ backgroundImage: "url('/assets/backgrounds/app_background.png')" }}
+      />
+      <div className="relative z-10 flex h-full w-full">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <header className="h-12 bg-slate-800 border-b border-slate-700 flex items-center px-6 flex-shrink-0">
@@ -56,6 +61,7 @@ export function Layout() {
           {activePanel === 'settings' && <SettingsPanel />}
           {activePanel === 'dev' && <DevPanel />}
         </main>
+      </div>
       </div>
     <OfflineModal />
     <TutorialOverlay />
