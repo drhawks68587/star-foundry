@@ -21,8 +21,12 @@ export function useGameLoop() {
     }, TICK_MS);
     saveRef.current = setInterval(() => useGameStore.getState().save(), AUTO_SAVE_MS);
 
+    const handleUnload = () => useGameStore.getState().save();
+    window.addEventListener('beforeunload', handleUnload);
+
     return () => {
       initRef.current = false;
+      window.removeEventListener('beforeunload', handleUnload);
       useGameStore.getState().save();
       if (tickRef.current) clearInterval(tickRef.current);
       if (saveRef.current) clearInterval(saveRef.current);

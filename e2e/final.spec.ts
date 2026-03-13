@@ -114,6 +114,12 @@ test('settings panel has import save button', async ({ page }) => {
 });
 
 test('settings hard reset shows confirmation step', async ({ page }) => {
+  // Dismiss tutorial overlay first — its z-50 paragraph can intercept button clicks
+  const directive = page.locator('text=DIRECTIVE');
+  if (await directive.isVisible({ timeout: 3_000 }).catch(() => false)) {
+    await page.click('button:has-text("Dismiss")');
+    await expect(directive).not.toBeVisible({ timeout: 2_000 });
+  }
   await page.click('nav button:has-text("Settings")');
   await page.click('button:has-text("Hard Reset")');
   await expect(page.locator('text=Are you sure?').first()).toBeVisible();
