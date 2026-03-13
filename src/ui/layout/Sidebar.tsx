@@ -1,26 +1,27 @@
 import React from 'react';
 import { useGameStore } from '@/store/game-store';
+import { GameIcon } from '@/ui/shared';
 import type { ActivePanel } from '@/types/game-state';
 
-const NAV = [
-  { id: 'mining' as ActivePanel, label: 'Mining', icon: '⛏', activeClass: 'text-blue-400 bg-blue-950 border-blue-500' },
-  { id: 'smelting' as ActivePanel, label: 'Smelting', icon: '🔥', activeClass: 'text-orange-400 bg-orange-950 border-orange-500' },
-  { id: 'fabrication' as ActivePanel, label: 'Fabrication', icon: '⚙', activeClass: 'text-slate-200 bg-slate-700 border-slate-500' },
-  { id: 'assembly' as ActivePanel, label: 'Assembly', icon: '🏭', activeClass: 'text-purple-400 bg-purple-950 border-purple-500' },
-  { id: 'colony' as ActivePanel, label: 'Colony', icon: '🏘', activeClass: 'text-green-400 bg-green-950 border-green-500' },
-  { id: 'inventory' as ActivePanel, label: 'Inventory', icon: '📦', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
-  { id: 'power' as ActivePanel, label: 'Power', icon: '⚡', activeClass: 'text-green-400 bg-green-950 border-green-600' },
-  { id: 'research' as ActivePanel, label: 'Research', icon: '🔬', activeClass: 'text-purple-400 bg-purple-950 border-purple-600' },
-  { id: 'planets' as ActivePanel, label: 'Planets', icon: '🪐', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
-  { id: 'logistics' as ActivePanel, label: 'Logistics', icon: '📦', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
-  { id: 'defense' as ActivePanel, label: 'Defense', icon: '🛡', activeClass: 'text-red-400 bg-red-950 border-red-500' },
-  { id: 'exploration' as ActivePanel, label: 'Exploration', icon: '🔭', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
-  { id: 'prestige' as ActivePanel, label: 'Prestige', icon: '🌟', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
-  { id: 'achievements' as ActivePanel, label: 'Achievements', icon: '🏆', activeClass: 'text-amber-400 bg-amber-950 border-amber-500' },
-  { id: 'galaxy' as ActivePanel, label: 'Galaxy', icon: '🌌', activeClass: 'text-indigo-400 bg-indigo-950 border-indigo-500' },
-  { id: 'challenge' as ActivePanel, label: 'Challenges', icon: '⚔️', activeClass: 'text-red-400 bg-red-950 border-red-500' },
-  { id: 'settings' as ActivePanel, label: 'Settings', icon: '⚙', activeClass: 'text-slate-400 bg-slate-700 border-slate-500' },
-  { id: 'dev' as ActivePanel, label: 'Dev Tools', icon: '🔧', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
+const NAV: { id: ActivePanel; label: string; icon: string; deptIcon: string; activeClass: string }[] = [
+  { id: 'mining', label: 'Mining', icon: '⛏', deptIcon: 'dept_mining', activeClass: 'text-blue-400 bg-blue-950 border-blue-500' },
+  { id: 'smelting', label: 'Smelting', icon: '🔥', deptIcon: 'dept_smelting', activeClass: 'text-orange-400 bg-orange-950 border-orange-500' },
+  { id: 'fabrication', label: 'Fabrication', icon: '⚙', deptIcon: 'dept_fabrication', activeClass: 'text-slate-200 bg-slate-700 border-slate-500' },
+  { id: 'assembly', label: 'Assembly', icon: '🏭', deptIcon: 'dept_assembly', activeClass: 'text-purple-400 bg-purple-950 border-purple-500' },
+  { id: 'colony', label: 'Colony', icon: '🏘', deptIcon: 'dept_colony', activeClass: 'text-green-400 bg-green-950 border-green-500' },
+  { id: 'inventory', label: 'Inventory', icon: '📦', deptIcon: 'dept_inventory', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
+  { id: 'power', label: 'Power', icon: '⚡', deptIcon: 'dept_power', activeClass: 'text-green-400 bg-green-950 border-green-600' },
+  { id: 'research', label: 'Research', icon: '🔬', deptIcon: 'dept_research', activeClass: 'text-purple-400 bg-purple-950 border-purple-600' },
+  { id: 'planets', label: 'Planets', icon: '🪐', deptIcon: 'dept_planets', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
+  { id: 'logistics', label: 'Logistics', icon: '📦', deptIcon: 'dept_logistics', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-600' },
+  { id: 'defense', label: 'Defense', icon: '🛡', deptIcon: 'dept_defense', activeClass: 'text-red-400 bg-red-950 border-red-500' },
+  { id: 'exploration', label: 'Exploration', icon: '🔭', deptIcon: 'dept_exploration', activeClass: 'text-sky-400 bg-sky-950 border-sky-500' },
+  { id: 'prestige', label: 'Prestige', icon: '🌟', deptIcon: 'dept_prestige', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
+  { id: 'achievements', label: 'Achievements', icon: '🏆', deptIcon: 'dept_achievements', activeClass: 'text-amber-400 bg-amber-950 border-amber-500' },
+  { id: 'galaxy', label: 'Galaxy', icon: '🌌', deptIcon: 'dept_galaxy', activeClass: 'text-indigo-400 bg-indigo-950 border-indigo-500' },
+  { id: 'challenge', label: 'Challenges', icon: '⚔️', deptIcon: 'dept_challenge', activeClass: 'text-red-400 bg-red-950 border-red-500' },
+  { id: 'settings', label: 'Settings', icon: '⚙', deptIcon: 'dept_settings', activeClass: 'text-slate-400 bg-slate-700 border-slate-500' },
+  { id: 'dev', label: 'Dev Tools', icon: '🔧', deptIcon: 'dept_dev', activeClass: 'text-yellow-400 bg-yellow-950 border-yellow-500' },
 ];
 
 export function Sidebar() {
@@ -34,7 +35,7 @@ export function Sidebar() {
         <div className="text-lg font-bold text-slate-100 tracking-tight">⭐ Star Foundry</div>
         <div className="text-xs text-slate-500 font-mono mt-0.5">{activePlanetName}</div>
       </div>
-      <nav className="flex-1 px-2 py-3 space-y-1">
+      <nav className="flex-1 px-2 py-3 space-y-1 overflow-y-auto">
         {NAV.map((item) => {
           const isActive = activePanel === item.id;
           return (
@@ -45,7 +46,7 @@ export function Sidebar() {
                 isActive ? item.activeClass : 'text-slate-400 border-transparent hover:bg-slate-700 hover:text-slate-200'
               }`}
             >
-              <span>{item.icon}</span>
+              <GameIcon category="departments" id={item.deptIcon} size="sm" fallback={item.icon} />
               {item.label}
             </button>
           );

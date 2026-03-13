@@ -4,6 +4,7 @@ import { Panel } from '@/ui/shared/Panel';
 import { Button } from '@/ui/shared/Button';
 import { ProgressBar } from '@/ui/shared/ProgressBar';
 import { BigNumberDisplay } from '@/ui/shared/BigNumberDisplay';
+import { GameIcon } from '@/ui/shared';
 import { FABRICATION_RECIPES } from '@/data/departments';
 import { RESOURCES } from '@/data/resources';
 
@@ -77,6 +78,7 @@ export function FabricationPanel() {
           return (
             <div key={id} className="flex items-center justify-between">
               <div className="flex items-center gap-3">
+                <GameIcon category="resources" id={id} size="xs" />
                 <span className={`text-sm font-medium ${def.color}`}>{def.name}</span>
                 <BigNumberDisplay value={qty} />
               </div>

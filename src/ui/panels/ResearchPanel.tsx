@@ -4,6 +4,7 @@ import { Panel } from '@/ui/shared/Panel';
 import { Button } from '@/ui/shared/Button';
 import { TECH_TREE, type TechEra } from '@/data/tech-tree';
 import type { TechNodeId } from '@/types/game-state';
+import { GameIcon } from '@/ui/shared';
 import { getRpPerTick } from '@/core/departments/research';
 import { MAX_LAB_EQUIPMENT_LEVEL, LAB_EQUIPMENT_COSTS, LAB_EQUIPMENT_RP_BONUS, RESEARCH_BOOST_MULT } from '@/core/constants';
 
@@ -81,6 +82,12 @@ export function ResearchPanel() {
                       !prereqsMet ? 'opacity-40' : ''
                     }`}
                   >
+                    <GameIcon
+                      category="tech"
+                      id={`tech_${node.id}`}
+                      size="md"
+                      className={`flex-shrink-0 ${isUnlocked ? '' : !prereqsMet ? 'grayscale opacity-30' : 'grayscale opacity-60'}`}
+                    />
                     <div className="flex-1 min-w-0">
                       <div className={`text-sm font-medium ${isUnlocked ? 'text-green-400' : 'text-slate-200'}`}>
                         {isUnlocked && '✓ '}{node.name}

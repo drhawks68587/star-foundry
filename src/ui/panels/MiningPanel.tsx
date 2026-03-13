@@ -3,6 +3,7 @@ import { useGameStore } from '@/store/game-store';
 import { Panel } from '@/ui/shared/Panel';
 import { Button } from '@/ui/shared/Button';
 import { BigNumberDisplay } from '@/ui/shared/BigNumberDisplay';
+import { GameIcon } from '@/ui/shared';
 import { RESOURCES } from '@/data/resources';
 import { FIRST_MINER_COST, CLICK_MINE_AMOUNT } from '@/core/constants';
 
@@ -65,6 +66,7 @@ export function MiningPanel() {
             return (
               <div key={id} className="flex items-center justify-between py-2 border-b border-slate-700 last:border-0">
                 <div className="flex items-center gap-3">
+                  <GameIcon category="resources" id={id} size="xs" />
                   <span className={`text-sm font-medium ${def.color}`}>{def.name}</span>
                   <BigNumberDisplay value={qty} />
                 </div>
